@@ -1,0 +1,62 @@
+{
+  "name": "mars2d-es5-project",
+  "version": "3.5.0",
+  "description": "Mars2D平台基础项目",
+  "main": "js/index.js",
+  "private": true,
+  "scripts": {
+    "lint": "eslint ./widgets*/**/*.{js,html} ./js/**/*.js --fix",
+    "serve": "http-server",
+    "serve:dist": "http-server ./dist",
+    "build": "gulp build"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "@babel/core": "^8.0.7",
+    "@babel/eslint-parser": "^8.0.7",
+    "@babel/plugin-transform-runtime": "^8.0.6",
+    "@babel/preset-env": "^8.0.7",
+    "@babel/runtime": "^8.0.7",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.12.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-html": "^8.2.1",
+    "eslint-plugin-prettier": "^5.5.6",
+    "globals": "^17.13.0",
+    "gulp": "^5.0.1",
+    "gulp-babel": "^8.1.0",
+    "gulp-cheerio": "^1.0.0",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-concat": "^2.6.1",
+    "gulp-header": "^2.0.12",
+    "gulp-htmlmin": "^5.0.1",
+    "gulp-plumber": "^1.2.1",
+    "gulp-uglify": "^3.0.2",
+    "gulp-utf8-convert": "0.0.7",
+    "javascript-obfuscator": "^5.10.0",
+    "plugin-error": "^2.0.1",
+    "uglify-js": "^3.19.3",
+    "vinyl": "^3.0.1",
+    "vinyl-sourcemaps-apply": "^0.2.1",
+    "prettier": "^3.9.10"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marsgis/mars2d-es5-project.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marsgis/mars2d-es5-project/issues",
+    "email": "wh@marsgis.cn"
+  },
+  "keywords": [
+    "marsgis",
+    "mars2d",
+    "leaflet",
+    "gis",
+    "2dgis",
+    "webgis"
+  ],
+  "author": "Mars2D",
+  "license": "Apache-2.0",
+  "homepage": "http://mars2d.cn"
+}

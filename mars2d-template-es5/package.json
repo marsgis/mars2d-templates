@@ -1,0 +1,33 @@
+{
+  "name": "mars2d-es5-template",
+  "version": "3.5.0",
+  "description": "Mars2D平台, 传统JS最简项目模板（静态页面，无需构建）",
+  "private": true,
+  "scripts": {
+    "serve": "http-server -p 8081 -c-1 ."
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marsgis/mars2d-templates.git",
+    "directory": "mars2d-template-es5"
+  },
+  "bugs": {
+    "url": "https://github.com/marsgis/mars2d-templates/issues"
+  },
+  "keywords": [
+    "marsgis",
+    "mars2d",
+    "leaflet",
+    "es5",
+    "gis"
+  ],
+  "author": "Mars2D",
+  "license": "Apache-2.0",
+  "homepage": "http://mars2d.cn"
+}

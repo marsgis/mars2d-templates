@@ -1,0 +1,100 @@
+/**
+ * 所有页面全局公共CSS
+ *
+ * @copyright mars2d.cn
+ * @author 火星吴彦祖 2022-01-01
+ */
+
+/* 清除内外边距 */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+p,
+blockquote,
+/* structural elements 结构元素 */
+dl,
+dt,
+dd,
+ul,
+ol,
+li,
+/* list elements 列表元素 */
+pre,
+/* text formatting elements 文本格式元素 */
+fieldset,
+legend,
+button,
+input,
+textarea,
+/* form elements 表单元素 */
+th,
+td {
+  /* table elements 表格元素 */
+  margin: 0;
+  padding: 0;
+  -moz-user-select: none; /*火狐*/
+  -webkit-user-select: none; /*webkit浏览器*/
+  -ms-user-select: none; /*IE10*/
+  -khtml-user-select: none; /*早期浏览器*/
+  user-select: none;
+  list-style: none;
+}
+
+#root,
+#app {
+  height: 100%;
+}
+
+body,
+html {
+  // 会影响整体字体颜色，挪到 .centerDiv-container 样式中
+  // background-color: var(--mars-base-bg) !important;
+  // color: var(--mars-text-color) !important;
+  font-family: var(--mars-font-family);
+  font-size: var(--mars-font-size-md, 14px);
+  line-height: var(--mars-line-height, 1.5);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  // min-width: 900px;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+
+  * {
+    scrollbar-base-color: #f4f7fc;
+    scrollbar-track-color: #f4f7fc;
+    scrollbar-face-color: #797979;
+    scrollbar-arrow-color: #f4f7fc;
+    scrollbar-shadow-color: #f4f7fc;
+    scrollbar-3dlight-color: #f4f7fc;
+    scrollbar-highlight-color: #f4f7fc;
+    scrollbar-darkshadow-color: #f4f7fc;
+    font-size: 14px;
+    box-sizing: border-box; // 使padding 不影响盒子的宽高；
+  }
+}
+
+/* 键盘聚焦时给出统一、可见的焦点环（鼠标点击不触发） */
+:focus-visible {
+  outline: 2px solid var(--mars-primary-color);
+  outline-offset: 2px;
+}
+
+.mars-primary-table {
+  width: 100%;
+  border-color: var(--mars-control-border);
+
+  tr td:nth-of-type(1) {
+    width: 100px;
+  }
+
+  td {
+    padding: 5px;
+    color: var(--mars-control-text);
+  }
+}
