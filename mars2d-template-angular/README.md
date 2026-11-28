@@ -18,7 +18,7 @@
 
 ## 项目说明
 
-基于 Angular 技术栈（v13）的 Mars2D 最简项目模板。
+基于 Angular 技术栈（v22）的 Mars2D 最简项目模板。
 
 > 本模板已收录于 [mars2d-templates](../README.md) 仓库的 `mars2d-template-angular/` 目录，下文命令均在该目录内执行；也可以只拷贝该目录，作为独立项目使用。
 

@@ -13,11 +13,11 @@ export default (env = "production", type = "main") => {
     return defineConfig({
         input:
             type === "main"
-                ? path.join(__dirname, "..", "src", "main", "index.ts")
-                : path.join(__dirname, "..", "src", "preload", "index.ts"),
+                ? path.join(import.meta.dirname, "..", "src", "main", "index.ts")
+                : path.join(import.meta.dirname, "..", "src", "preload", "index.ts"),
         output: {
             file: path.join(
-                __dirname,
+                import.meta.dirname,
                 "..", "dist", "electron", "main", `${type === "main" ? type : "preload"}.js`
             ),
             format: "cjs",
@@ -58,10 +58,10 @@ export default (env = "production", type = "main") => {
             }),
             alias({
                 entries: [
-                    { find: "@main", replacement: path.join(__dirname, "../src/main") },
+                    { find: "@main", replacement: path.join(import.meta.dirname, "../src/main") },
                     {
                         find: "@config",
-                        replacement: path.join(__dirname, "..", "config"),
+                        replacement: path.join(import.meta.dirname, "..", "config"),
                     },
                 ],
             }),

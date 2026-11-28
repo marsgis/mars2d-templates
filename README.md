@@ -36,12 +36,12 @@
 | --- | --- | --- | --- | --- |
 | [mars2d-project-es5](./mars2d-project-es5/README.md) | 原生 JS + gulp | 基础项目（widget 模块化，ES5 构建） | `npm run serve` | <http://localhost:8080> |
 | [mars2d-project-vue](./mars2d-project-vue/README.md) | Vue 3 + TypeScript + Vite 8 | 基础项目（Vue 版） | `npm run dev` | <http://localhost:2002> |
-| [mars2d-template-angular](./mars2d-template-angular/README.md) | Angular 13 | 最简模板 | `npm run serve` | <http://localhost:3003> |
-| [mars2d-template-electron](./mars2d-template-electron/README.md) | Vue 3 + Electron 17 | 桌面端 CS 程序模板 | `npm run dev` | <http://localhost:9080>（渲染进程） |
+| [mars2d-template-angular](./mars2d-template-angular/README.md) | Angular 22 | 最简模板 | `npm run serve` | <http://localhost:3003> |
+| [mars2d-template-electron](./mars2d-template-electron/README.md) | Vue 3 + Electron 45 | 桌面端 CS 程序模板 | `npm run dev` | <http://localhost:9080>（渲染进程） |
 | [mars2d-template-es5](./mars2d-template-es5/README.md) | 原生 JS（静态页面） | 最简模板，无需构建 | `npm run serve` | <http://localhost:8081> |
-| [mars2d-template-react](./mars2d-template-react/README.md) | React 17 + Vite 2 | 最简模板 | `npm run dev` | <http://localhost:3001> |
+| [mars2d-template-react](./mars2d-template-react/README.md) | React 19 + Vite 8 | 最简模板 | `npm run dev` | <http://localhost:3001> |
 | [mars2d-template-uni-app](./mars2d-template-uni-app/README.md) | uni-app | 移动端模板（HBuilderX） | HBuilderX 运行 | HBuilderX 内置浏览器 / 手机 |
-| [mars2d-template-vue](./mars2d-template-vue/README.md) | Vue 3 + Vite 2 | 最简模板 | `npm run dev` | <http://localhost:3000> |
+| [mars2d-template-vue](./mars2d-template-vue/README.md) | Vue 3 + Vite 8 | 最简模板 | `npm run dev` | <http://localhost:3000> |
 
 > 端口在各项目配置中固定，便于同时启动多个模板做对比。若端口被占用，可修改对应 `vite.config.ts` / `angular.json` / 启动命令中的端口。
 
@@ -49,7 +49,7 @@
 
 ### 1. 准备环境
 
-- Node.js：**20.19 及以上**（`mars2d-project-vue` 使用 Vite 8，要求 Node 20.19+；其余项目 18+ 即可）
+- Node.js：**推荐 Node 24 LTS**（Angular 22 要求 ^22.22.3 或 ^24.15.0；Vite 8 项目要求 20.19+，ES5 项目 18+ 即可）
 - npm 10 及以上（或 yarn / pnpm）
 - 浏览器：Chrome / Edge 等支持现代 Web 标准的浏览器
 
@@ -108,9 +108,10 @@ mars2d-templates/
 | --- | --- | --- |
 | mars2d-project-vue | 20.19+ | Vite 8 要求 |
 | mars2d-project-es5 | 18+ | gulp 5 |
-| mars2d-template-vue / react / es5 | 18+ | Vite 2 / http-server |
-| mars2d-template-angular | 18+ | Angular 13 |
-| mars2d-template-electron | 18+ | Electron 17 / Vite 2 |
+| mars2d-template-vue / react | 20.19+ | Vite 8 要求 |
+| mars2d-template-angular | 22.22.3+ / 24.15+ | Angular 22 的 engines 要求 |
+| mars2d-template-electron | 20.19+ | Vite 8 / Electron 45 |
+| mars2d-template-es5 | 18+ | http-server |
 
 ### 端口被占用
 

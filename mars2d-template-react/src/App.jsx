@@ -9,8 +9,6 @@ import * as mars2d from "mars2d"
 
 import "./style.css"
 
-let Cesium = mars2d.Cesium
-
 class App extends React.PureComponent {
   constructor(props) {
     super(props)

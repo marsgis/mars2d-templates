@@ -1,14 +1,15 @@
 process.env.NODE_ENV = 'production'
 
 import { join } from 'path'
-import { say } from 'cfonts'
-import { sync } from 'del'
+import cfonts from 'cfonts'
+const { say } = cfonts
+import { deleteSync } from 'del'
 import { build } from 'vite'
 import chalk from 'chalk'
 import { rollup, OutputOptions } from 'rollup'
-import Multispinner from 'Multispinner'
-import rollupOptions from './rollup.config'
-import { okayLog, errorLog, doneLog } from './log'
+import Multispinner from 'multispinner'
+import rollupOptions from './rollup.config.mts'
+import { okayLog, errorLog, doneLog } from './log/index.mts'
 
 
 const mainOpt = rollupOptions(process.env.NODE_ENV, "main");
@@ -19,7 +20,7 @@ if (process.env.BUILD_TARGET === 'web') web()
 else unionBuild()
 
 function clean() {
-    sync(['dist/electron/main/*', 'dist/electron/renderer/*', 'dist/web/*', 'build/*', '!build/icons', '!build/lib', '!build/lib/electron-build.*', '!build/icons/icon.*'])
+    deleteSync(['dist/electron/main/*', 'dist/electron/renderer/*', 'dist/web/*', 'build/*', '!build/icons', '!build/lib', '!build/lib/electron-build.*', '!build/icons/icon.*'])
     console.log(`\n${doneLog}clear done`)
     if (process.env.BUILD_TARGET === 'onlyClean') process.exit()
 }
@@ -56,7 +57,7 @@ function unionBuild() {
             process.exit(1)
         });
 
-    build({ configFile: join(__dirname, 'vite.config') }).then(res => {
+    build({ configFile: join(import.meta.dirname, 'vite.config.mts') }).then(res => {
         results += `${doneLog}RendererProcess build success` + '\n\n'
         m.success('renderer')
     }).catch(err => {
@@ -68,8 +69,8 @@ function unionBuild() {
 }
 
 function web() {
-    sync(['dist/web/*', '!.gitkeep'])
-    build({ configFile: join(__dirname, 'vite.config') }).then(res => {
+    deleteSync(['dist/web/*', '!.gitkeep'])
+    build({ configFile: join(import.meta.dirname, 'vite.config.mts') }).then(res => {
         console.log(`${doneLog}RendererProcess build success`)
         process.exit()
     })

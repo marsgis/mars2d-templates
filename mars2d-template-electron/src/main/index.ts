@@ -1,6 +1,7 @@
 'use strict'
 
 import { app, session } from 'electron'
+import { existsSync } from 'fs'
 import InitWindow from './services/windowManager'
 import DisableButton from './config/DisableButton'
 function onAppReady() {
@@ -8,10 +9,18 @@ function onAppReady() {
   DisableButton.Disablef12()
   if (process.env.NODE_ENV === 'development') {
     const { VUEJS3_DEVTOOLS } = require("electron-devtools-vendor");
-    session.defaultSession.loadExtension(VUEJS3_DEVTOOLS, {
-      allowFileAccess: true,
-    });
-    console.log('已安装: vue-devtools')
+    // electron-devtools-vendor 3.x 未内置 vuejs3-devtools，缺失时跳过，避免未处理的 Promise 拒绝
+    if (existsSync(VUEJS3_DEVTOOLS)) {
+      session.defaultSession.extensions.loadExtension(VUEJS3_DEVTOOLS, {
+        allowFileAccess: true,
+      }).then(() => {
+        console.log('已安装: vue-devtools')
+      }).catch((error: Error) => {
+        console.warn('vue-devtools 加载失败:', error.message)
+      })
+    } else {
+      console.warn('未找到 Vue3 DevTools 扩展，跳过加载')
+    }
   }
 }
 

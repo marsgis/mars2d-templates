@@ -4,7 +4,8 @@ import * as mars2d from 'mars2d';
 
 
 @Directive({
-  selector: '[appMars2D]'
+  selector: '[appMars2D]',
+  standalone: false
 })
 export class Mars2dDirective implements OnInit {
 

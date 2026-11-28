@@ -5,12 +5,15 @@ import chalk from 'chalk';
 import { join } from 'path';
 import { watch } from 'rollup';
 import Portfinder from 'portfinder';
-import config from '../config'
-import { say } from 'cfonts';
+import configModule from '../config'
+// tsx 以 ESM 运行时，CJS 默认导出会包一层 default，这里做兼容
+const config: any = (configModule as any).default ?? configModule
+import cfonts from 'cfonts'
+const { say } = cfonts;
 import { spawn } from 'child_process';
 import type { ChildProcess } from 'child_process'
 import { createServer } from 'vite'
-import rollupOptions from './rollup.config'
+import rollupOptions from './rollup.config.mts'
 
 
 const mainOpt = rollupOptions(process.env.NODE_ENV, "main");
@@ -68,7 +71,7 @@ function startRenderer(): Promise<void> {
             if (err) {
                 reject("PortError:" + err)
             } else {
-                const server = await createServer({ configFile: join(__dirname, 'vite.config') })
+                const server = await createServer({ configFile: join(import.meta.dirname, 'vite.config.mts') })
                 process.env.PORT = String(port)
                 await server.listen(port)
                 console.log('\n\n' + chalk.blue(`${config.dev.chineseLog ? '  正在准备主进程，请等待...' : '  Preparing main process, please wait...'}`) + '\n\n')
@@ -112,7 +115,7 @@ function startElectron() {
 
     var args = [
         '--inspect=5858',
-        join(__dirname, '../dist/electron/main/main.js')
+        join(import.meta.dirname, '../dist/electron/main/main.js')
     ]
 
     // detect yarn or npm and process commandline args accordingly
@@ -122,7 +125,10 @@ function startElectron() {
         args = args.concat(process.argv.slice(2))
     }
 
-    electronProcess = spawn(electron as any, args)
+    // 某些终端/CI 会预设 ELECTRON_RUN_AS_NODE=1，导致启动的是 Node 而不是 Electron 主进程
+    const electronEnv = { ...process.env }
+    delete electronEnv.ELECTRON_RUN_AS_NODE
+    electronProcess = spawn(electron as any, args, { env: electronEnv })
 
     electronProcess.stdout.on('data', (data: string) => {
         electronLog(removeJunk(data), 'blue')

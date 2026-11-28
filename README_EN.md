@@ -33,18 +33,18 @@ Two kinds of directories are included:
 | --- | --- | --- | --- | --- |
 | [mars2d-project-es5](./mars2d-project-es5/README.md) | Vanilla JS + gulp | Full base project (ES5 build) | `npm run serve` | <http://localhost:8080> |
 | [mars2d-project-vue](./mars2d-project-vue/README.md) | Vue 3 + TypeScript + Vite 8 | Full base project | `npm run dev` | <http://localhost:2002> |
-| [mars2d-template-angular](./mars2d-template-angular/README.md) | Angular 13 | Minimal template | `npm run serve` | <http://localhost:3003> |
-| [mars2d-template-electron](./mars2d-template-electron/README.md) | Vue 3 + Electron 17 | Desktop (CS) template | `npm run dev` | <http://localhost:9080> (renderer) |
+| [mars2d-template-angular](./mars2d-template-angular/README.md) | Angular 22 | Minimal template | `npm run serve` | <http://localhost:3003> |
+| [mars2d-template-electron](./mars2d-template-electron/README.md) | Vue 3 + Electron 45 | Desktop (CS) template | `npm run dev` | <http://localhost:9080> (renderer) |
 | [mars2d-template-es5](./mars2d-template-es5/README.md) | Vanilla JS (static) | Minimal template, no build step | `npm run serve` | <http://localhost:8081> |
-| [mars2d-template-react](./mars2d-template-react/README.md) | React 17 + Vite 2 | Minimal template | `npm run dev` | <http://localhost:3001> |
+| [mars2d-template-react](./mars2d-template-react/README.md) | React 19 + Vite 8 | Minimal template | `npm run dev` | <http://localhost:3001> |
 | [mars2d-template-uni-app](./mars2d-template-uni-app/README.md) | uni-app | Mobile template (HBuilderX) | Run in HBuilderX | HBuilderX preview |
-| [mars2d-template-vue](./mars2d-template-vue/README.md) | Vue 3 + Vite 2 | Minimal template | `npm run dev` | <http://localhost:3000> |
+| [mars2d-template-vue](./mars2d-template-vue/README.md) | Vue 3 + Vite 8 | Minimal template | `npm run dev` | <http://localhost:3000> |
 
 Ports are fixed per project so several templates can run at the same time. Change the port in `vite.config.ts`, `angular.json` or the start command if it is already in use.
 
 ## Quick start
 
-Requirements: **Node.js 20.19+** (required by the Vite 8 project; Node 18+ is enough for the others), npm 10+, and a modern browser.
+Requirements: **Node.js 22.22.3+** (required by Angular 22; Node 24 LTS recommended. Vite 8 projects need 20.19+, ES5 projects 18+), npm 10+, and a modern browser.
 
 ```bash
 cd mars2d-template-vue

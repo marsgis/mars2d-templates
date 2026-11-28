@@ -2,7 +2,7 @@
 <img src="http://mars2d.cn/logo.png" width="300px" />
 </p>
 
-<p align="center">基于Vue3.x + Vite2 + Electron 技术栈的 Mars2D🌎CS桌面程序项目模板</p>
+<p align="center">基于Vue3.x + Vite8 + Electron 技术栈的 Mars2D🌎CS桌面程序项目模板</p>
 
 <p align="center">
 <a target="_black" href="https://github.com/marsgis/mars2d">
@@ -22,7 +22,7 @@ Mars2D 平台基于 `Vue3.x`、`Vite` 和 `Electron` 的最简的 CS 应用项�
 
 ## 如何安装
 
-> 请确保您的 Node 版本大于等于 18。
+> 请确保您的 Node 版本大于等于 20.19。
 
 ```bash
 # 安装依赖（npm 或 yarn 均可）

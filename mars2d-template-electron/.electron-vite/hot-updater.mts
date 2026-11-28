@@ -10,7 +10,9 @@ import { platform } from 'os'
 import AdmZip from 'adm-zip'
 import packageFile from '../package.json'
 import buildConfig from '../build.json'
-import config from '../config'
+import configModule from '../config'
+// tsx 以 ESM 运行时，CJS 默认导出会包一层 default，这里做兼容
+const config: any = (configModule as any).default ?? configModule
 import { okayLog, infoLog, errorLog, doneLog } from './log'
 
 

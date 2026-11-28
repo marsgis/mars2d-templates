@@ -7,7 +7,7 @@ import userConfig from '../config'
 const IsWeb = process.env.BUILD_TARGET === 'web'
 
 function resolve(dir: string) {
-    return join(__dirname, '..', dir)
+    return join(import.meta.dirname, '..', dir)
 }
 userConfig.build.env.is_web = IsWeb
 userConfig.dev.env.is_web = IsWeb
@@ -37,11 +37,7 @@ export default defineConfig({
     },
     plugins: [
         vueJsx(),
-        vuePlugin({
-            script: {
-                refSugar: true
-            }
-        })
+        vuePlugin()
     ],
     optimizeDeps: {
     },

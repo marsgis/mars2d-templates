@@ -5,31 +5,23 @@
   "projects": {
     "mars2d-angular-template": {
       "projectType": "application",
-      "schematics": {
-        "@schematics/angular:application": {
-          "strict": true
-        }
-      },
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
       "architect": {
         "build": {
-          "builder": "@angular-builders/custom-webpack:browser",
+          "builder": "@angular/build:application",
           "options": {
             "outputPath": "dist/mars2d-angular-template",
             "index": "src/index.html",
-            "main": "src/main.ts",
-            "polyfills": "src/polyfills.ts",
+            "browser": "src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
             "tsConfig": "tsconfig.app.json",
             "assets": [
-              "src/favicon.ico",
-              "src/assets",
-              {
-                "glob": "**/*",
-                "input": "public",
-                "output": ""
-              }
+              "public",
+              "src/favicon.ico"
             ],
             "styles": [
               "node_modules/leaflet/dist/leaflet.css",
@@ -37,9 +29,9 @@
               "src/styles.css"
             ],
             "scripts": [],
-            "customWebpackConfig": {
-              "path": "./extra-webpack.config.js"
-            }
+            "allowedCommonJsDependencies": [
+              "leaflet"
+            ]
           },
           "configurations": {
             "production": {
@@ -64,63 +56,29 @@
               "outputHashing": "all"
             },
             "development": {
-              "buildOptimizer": false,
               "optimization": false,
-              "vendorChunk": true,
               "extractLicenses": false,
-              "sourceMap": true,
-              "namedChunks": true
+              "sourceMap": true
             }
           },
           "defaultConfiguration": "production"
         },
         "serve": {
-          "builder": "@angular-builders/custom-webpack:dev-server",
-          "options": {
-            "browserTarget": "mars2d-angular-template:build"
-          },
+          "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "mars2d-angular-template:build:production"
+              "buildTarget": "mars2d-angular-template:build:production"
             },
             "development": {
-              "browserTarget": "mars2d-angular-template:build:development"
+              "buildTarget": "mars2d-angular-template:build:development"
             }
           },
           "defaultConfiguration": "development"
         },
         "extract-i18n": {
-          "builder": "@angular-devkit/build-angular:extract-i18n",
-          "options": {
-            "browserTarget": "mars2d-angular-template:build"
-          }
-        },
-        "test": {
-          "builder": "@angular-devkit/build-angular:karma",
-          "options": {
-            "main": "src/test.ts",
-            "polyfills": "src/polyfills.ts",
-            "tsConfig": "tsconfig.spec.json",
-            "karmaConfig": "karma.conf.js",
-            "assets": [
-              "src/favicon.ico",
-              "src/assets",
-              {
-                "glob": "**/*",
-                "input": "public",
-                "output": ""
-              }
-            ],
-            "styles": [
-              "node_modules/leaflet/dist/leaflet.css",
-              "node_modules/mars2d/mars2d.css",
-              "src/styles.css"
-            ],
-            "scripts": []
-          }
+          "builder": "@angular/build:extract-i18n"
         }
       }
     }
-  },
-  "defaultProject": "mars2d-angular-template"
+  }
 }
