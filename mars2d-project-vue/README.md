@@ -22,7 +22,7 @@ Mars2D 基础项目 是基于[Mars2D 平台](http://mars2d.cn)做的一个应用
  
  
 ## 项目特性 
-- **最新技术栈**：使用 Vue3 / Vite 6 等前端前沿技术开发
+- **最新技术栈**：使用 Vue 3 / Vite 8 等前端前沿技术开发
 - **TypeScript**: 应用程序级 JavaScript 的语言
 - **适用于地图场景的widget模块化**: 继续沿用了原生 JS 版本 widget 架构的一些思想，使用 vue 方式实现了各 widget 功能
  
@@ -44,21 +44,23 @@ Mars2D 基础项目 是基于[Mars2D 平台](http://mars2d.cn)做的一个应用
 
 ### 下载代码
 
-- [Github](https://github.com/marsgis/mars2d-vue-project)
+- [Github](https://github.com/marsgis/mars2d-templates/tree/master/mars2d-project-vue)
 
-```
-git clone git@github.com:marsgis/mars2d-vue-project.git
+```bash
+git clone https://github.com/marsgis/mars2d-templates.git
+cd mars2d-templates/mars2d-project-vue
 ```
 
-- [Gitee](https://gitee.com/marsgis/mars2d-vue-project)：国内码云，下载速度快些。
+- [Gitee](https://gitee.com/marsgis/mars2d-templates/tree/master/mars2d-project-vue)：国内码云，下载速度快些。
 
-```
-git clone git@gitee.com:marsgis/mars2d-vue-project.git
+```bash
+git clone https://gitee.com/marsgis/mars2d-templates.git
+cd mars2d-templates/mars2d-project-vue
 ```
 
 ### 运行环境
 
-- 推荐使用 vscode，安装参考[开发环境搭建教程](/guide/start/env.html)
+- 推荐使用 vscode，安装参考[开发环境搭建教程](http://mars2d.cn/docs/guide/env/)
 - 安装 vscode 插件，推荐安装 volar（并禁用 vetur）、ESlint 、 Prettier
 - 配置 vscode 参数
 
@@ -136,20 +138,20 @@ npm run test:unit
 
 提交方式：
 
-- 欢迎在 github 或 gitee 上[提交 PR](https://www.baidu.com/s?wd=在GitHub上提交PR)
+- 欢迎在 github 或 gitee 上[提交 PR](https://docs.github.com/zh/pull-requests)
 - 如果对 git 不熟悉，也可以整理示例代码发送邮件到 wh@marsgis.cn 由我们来整理集成。
 
 ## 项目架构
 
 ### 技术选型
 
-- [node](http://nodejs.org/) 和 [git](https://git-scm.com/) ：项目开发环境 
-- [Vue3](https://v3.cn.vuejs.org/api/)：开发框架
-- [Vite](https://vitejs.dev/)：开发环境
+- [node](https://nodejs.org/) 和 [git](https://git-scm.com/) ：项目开发环境
+- [Vue3](https://cn.vuejs.org/api/)：开发框架
+- [Vite](https://vite.dev/)：开发环境
 - [TypeScript](https://www.tslang.cn/):开发语言
-- [Es6+](http://es6.ruanyifeng.com/) - 熟悉 es6 基本语法
-- [Ant Design Vue](https://next.antdv.com/components/overview-cn/)：UI 控件库 
-- [ESlint](https://eslint.bootcss.com/)：代码检查工具
+- [Es6+](https://es6.ruanyifeng.com/) - 熟悉 es6 基本语法
+- [Ant Design Vue](https://antdv.com/components/overview-cn)：UI 控件库
+- [ESLint](https://eslint.org/)：代码检查工具
 - [IconPark](https://iconpark.oceanengine.com/official)：UI 图标库
 
 > 需要有一定的知识储备，包括 vue3.0 中的 composition Api 模式等，建议浏览下[Web 前端知识视频讲解](https://www.bilibili.com/video/BV1xr4y1U73r/)
@@ -158,7 +160,7 @@ npm run test:unit
 ### 主要目录说明
 
 ```
-mars2d-vue-project
+mars2d-project-vue
 └───src                 主要项目代码
 │   └───common          公共核心文件
 │   └───components      公共组件
@@ -171,7 +173,7 @@ mars2d-vue-project
 │   └───config          地图的配置文件等
 │   └───img             图片资源
 │
-│─── .eslintrc.json      eslint配置文件
+│─── eslint.config.mjs  eslint配置文件
 │─── package.json        项目配置信息
 └─── vite.config.ts      vite 配置文件
 └─── tsconfig.json       ts 配置文件
@@ -567,10 +569,6 @@ const show = (name: string) => {
 
 ## 将当前项目集成到自己的项目中(合并 2 个项目)
 
-可以参考已集成好的mars2d-vue-project-admin项目:
-[github:vue-mars2d-admin](https://github.com/marsgis/mars2d-vue-project-admin)、
-[gitee:vue-mars2d-admin](https://gitee.com/marsgis/mars2d-vue-project-admin)
-
 > 前提条件：需要 2 个项目的技术栈基本是一致的，比如`vue3+ts+ant-design-vue`等
 
 
@@ -580,7 +578,7 @@ const show = (name: string) => {
 
 - `/src/` 拷贝到 `/src/marsgis`
 - `/public/` 拷贝到 `/public/`
-- `/src/pages/index/widget-store.ts` 拷贝到`/src/marsgis/widget-store.ts`
+- `/src/pages/map/widget-store.ts` 拷贝到`/src/marsgis/widget-store.ts`
 
 需要修改自己项目的文件：
 
@@ -606,16 +604,18 @@ const show = (name: string) => {
 ```json
 // dependencies中添加
 {
-  "mars2d": "^3.5.0",  
-  "kml-geojson": "^1.2.0",
-  "vue": "^3.2.26",
-  "vuex": "^4.0.2",
-  "vue-color-kit": "^1.0.5",
-  "axios": "^0.23.0",
-  "core-js": "^3.6.5",
-  "ant-design-vue": "3.0.0-alpha.13",
+  "mars2d": "~3.5.2",
+  "leaflet": "~1.9.4",
+  "@turf/turf": "^7.4.0",
+  "kml-geojson": "^2.0.3",
+  "vue": "^3.5.46",
+  "vuex": "^4.1.0",
+  "vue-color-kit": "^1.0.6",
+  "axios": "^1.21.1",
+  "core-js": "^3.51.0",
+  "ant-design-vue": "^4.2.6",
   "nprogress": "^0.2.0",
-  "echarts": "^5.2.2",
+  "echarts": "^6.1.0",
   "localforage": "^1.10.0"
 }
 ```
@@ -641,7 +641,7 @@ define: {
 
 ### 5. 修改初始化相关依赖
 
-将`src/pages/index/widget-store.ts`配置文件拷贝`src/marsgis/widget-store.ts`位置。
+将`src/pages/map/widget-store.ts`配置文件拷贝`src/marsgis/widget-store.ts`位置。
 
 再在`src/main.js`文件中加载和初始化相关依赖。
 
@@ -656,7 +656,7 @@ app.use(injectState(widgetStore), key)
 
 ### 6.复制对应 vue 页面代码
 
-复制对应页面代码到组件中, 例如拷贝 `src/pages/index/App.vue` 代码到自己项目需要展示地图的 vue 文件中。
+复制对应页面代码到组件中, 例如拷贝 `src/pages/map/App.vue` 代码到自己项目需要展示地图的 vue 文件中。
 
 ### 7. 合并项目规范等配置信息(可选)
 
@@ -664,7 +664,7 @@ app.use(injectState(widgetStore), key)
 如果已有对应文件，可以对比参数，按需拷贝相关配置进已有文件中。
 
 - 复制`/.editorconfig` 文件到`src/marsgis/`目录下
-- 复制`/.eslintrc.json` 文件到`src/marsgis/`目录下
+- 复制`/eslint.config.mjs` 文件到`src/marsgis/`目录下
 - 复制`/.prettierrc` 文件到`src/marsgis/`目录下
 - 修改`/tsconfig.json` 文件
 
@@ -692,12 +692,11 @@ chainWebpack: (config) => {
     config.resolve.alias.set("mars2d", resolve("src/common/mars2d-sdk"))
 },
 ```
-- 修改`package.json`删除mars2d包，增加@turf/turf mars2d-cesium包
+- 修改`package.json`删除mars2d包，增加@turf/turf等依赖
 ```json
 //已忽略其他配置
 "dependencies": {
-  "@turf/turf": "^7.1.0",
-  "mars2d-cesium": "^1.89.0",
+  "@turf/turf": "^7.4.0",
 },
 ```
  ![image](http://mars2d.cn/dev/img/guide/start-download-import.jpg) 

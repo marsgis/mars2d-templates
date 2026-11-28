@@ -49,11 +49,25 @@
 
 ### 1. 准备环境
 
-- Node.js：**推荐 Node 24 LTS**（Angular 22 要求 ^22.22.3 或 ^24.15.0；Vite 8 项目要求 20.19+，ES5 项目 18+ 即可）
+- Node.js：**推荐 Node 24 LTS**（Angular 22 要求 ^22.22.3、^24.15.0 或 >=26.0.0；Vite 8 项目要求 20.19+，ES5 项目 18+ 即可）
 - npm 10 及以上（或 yarn / pnpm）
 - 浏览器：Chrome / Edge 等支持现代 Web 标准的浏览器
 
-### 2. 运行任意一个项目
+### 2. 获取代码
+
+```bash
+git clone https://github.com/marsgis/mars2d-templates.git
+cd mars2d-templates
+```
+
+国内可使用 Gitee 镜像：
+
+```bash
+git clone https://gitee.com/marsgis/mars2d-templates.git
+cd mars2d-templates
+```
+
+### 3. 运行任意一个项目
 
 以 Vue 最简模板为例：
 
@@ -67,7 +81,7 @@ npm run dev
 
 其他项目同理，只需替换目录名与启动命令（见上表）。
 
-### 3. 构建生产包
+### 4. 构建生产包
 
 ```bash
 cd mars2d-template-vue
@@ -109,7 +123,7 @@ mars2d-templates/
 | mars2d-project-vue | 20.19+ | Vite 8 要求 |
 | mars2d-project-es5 | 18+ | gulp 5 |
 | mars2d-template-vue / react | 20.19+ | Vite 8 要求 |
-| mars2d-template-angular | 22.22.3+ / 24.15+ | Angular 22 的 engines 要求 |
+| mars2d-template-angular | 22.22.3+ / 24.15+ / 26+ | Angular 22 的 engines 要求 |
 | mars2d-template-electron | 20.19+ | Vite 8 / Electron 45 |
 | mars2d-template-es5 | 18+ | http-server |
 
@@ -128,7 +142,10 @@ mars2d-templates/
 - Mars2D 官网：<http://mars2d.cn>
 - 开发教程：<http://mars2d.cn/docs/>
 - API 文档：<http://mars2d.cn/api/>
-- 开源项目列表：<https://github.com/marsgis/mars2d>
+- Mars2D 开源仓库（当前共 3 个）：
+  - [mars2d](https://github.com/marsgis/mars2d)：SDK 主仓库与开源仓库导航
+  - [mars2d-example](https://github.com/marsgis/mars2d-example)：功能示例（Vue 3 版）
+  - [mars2d-templates](https://github.com/marsgis/mars2d-templates)：本仓库，多技术栈项目模板
 
 ## 📄 开源协议 / License
 

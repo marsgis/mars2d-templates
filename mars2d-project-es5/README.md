@@ -30,7 +30,7 @@ Mars2D基础项目 是基于[Mars2D平台](http://mars2d.cn)做的一个应用�
 
 
 ## 运行效果 
-访问[基础项目在线](http://mars2d.cn/project/jcxm/index.html)体验效果和功能
+运行 `npm run serve` 后访问 <http://localhost:8080/> 体验效果和功能
  
  ![image](http://marsgis.cn/img/project/mars2d-es5-project-jcxm/1.jpg)
 
@@ -63,7 +63,7 @@ widget模块化设计方式是我们在2016年设计的一种基于传统JS的�
 
 - `config/config.json`是地图初始化构造参数配置文件
 - `config/widget.json`为项目widget的模块配置信息文件
-- `widgets目录`为模块功能目录，也可以按业务分在多个目录中，比如`widgetsTS目录`
+- `widgets目录`为模块功能目录，也可以按业务分在多个目录中
 
 
  ![image](http://marsgis.cn/img/project/mars2d-es5-project-jcxm/2.jpg)
@@ -72,8 +72,13 @@ widget模块化设计方式是我们在2016年设计的一种基于传统JS的�
 ### 2.1 下载代码
 目前我们已经开源了基础项目的基础框架和一些部分widget。可以从下面链接下载代码：
  
-1. 国外Github:[https://github.com/marsgis/mars2d-es5-project](https://github.com/marsgis/mars2d-es5-project)
-2. 国内Gitee [https://gitee.com/marsgis/mars2d-es5-project](https://gitee.com/marsgis/mars2d-es5-project)
+1. 国外 Github：[mars2d-templates](https://github.com/marsgis/mars2d-templates)（本目录为 `mars2d-project-es5/`）
+2. 国内 Gitee：[mars2d-templates](https://gitee.com/marsgis/mars2d-templates)（目录相同）
+
+```bash
+git clone https://github.com/marsgis/mars2d-templates.git
+cd mars2d-templates/mars2d-project-es5
+```
 
 
 在任意开发编辑器（如vscode等）或http服务器(如node、nginx、tomcat、IIS等)下直接运行浏览index.html即可
@@ -94,7 +99,7 @@ widget模块化设计方式是我们在2016年设计的一种基于传统JS的�
 
 建议使用VScode工具打开代码目录（请参考上一章节安装好VScode 及 Live Server插件）。
 
-- 推荐使用 vscode，安装参考[开发环境搭建教程](guide/start/env.html)
+- 推荐使用 vscode，安装参考[开发环境搭建教程](http://mars2d.cn/docs/guide/env/)
 - 安装 vscode 插件，推荐安装 Live Server
 
  参考下图通过Live Server访问各页面
@@ -128,10 +133,10 @@ npm run serve:dist  //测试dist运行状态
 
 
 #### es5-widget插件
- 为了更容易理解内部逻辑，您可以下载[es5-widget插件源码](https://gitee.com/marsgis/mars2d-plugin) 进行查阅。
+ 为了更容易理解内部逻辑，可直接查阅本目录的 [es5-widget 源码](lib/leaflet/thirdParty/es5-widget/es5-widget.js)。
 
 #### 下载最新lib
- 建议从[http://mars2d.cn/download](http://mars2d.cn/download)下载最新mars2d类库后覆盖至`lib/`目录下即可。
+ 建议从[http://mars2d.cn/download.html](http://mars2d.cn/download.html)下载最新mars2d类库后覆盖至`lib/`目录下即可。
 
 
 
@@ -140,9 +145,9 @@ npm run serve:dist  //测试dist运行状态
 
 我们当前项目内的第三方类库及我们的sdk类库都存放在lib目录下，每个目录均有`README.md`文件说明该类库的github地址、官网和用途等信息。
 
- ![image](/dev/img/guide/start-includeLib-ml.jpg) 
+ ![image](http://mars2d.cn/dev/img/guide/start-includeLib-ml.jpg)
 
-为了方便切换和引入第3方lib，我们编写了一个独立的js文件[include-lib.js](https://gitee.com/marsgis/mars2d-es5-example/blob/master/lib/include-lib.js)来统一调用使用第3方lib,在需要的页面按下面方式引入lib：
+为了方便切换和引入第3方lib，我们编写了一个独立的js文件[include-lib.js](lib/include-lib.js)来统一调用使用第3方lib,在需要的页面按下面方式引入lib：
 ```html
 <!--第三方lib-->
 <script type="text/javascript" src="../lib/include-lib.js" libpath="../lib/"
@@ -165,8 +170,8 @@ npm run serve:dist  //测试dist运行状态
 
 ## 3. widget初始化及管理
 
- 目前平台示例和项目中使用到的[widget.json](http://mars2d.cn/project/jcxm/config/widget.json) 是静态json文件方式
- 文件中配置参数与[es5widget.init方法API](http://mars2d.cn/api/widget.html#.init)的方法参数是完成相同一致的，代码中加载json后传入到init方法中。
+ 目前平台示例和项目中使用到的 `config/widget.json` 是静态json文件方式
+ 文件中配置参数与[es5widget.init方法API](http://mars2d.cn/api/)的方法参数是完成相同一致的，代码中加载json后传入到init方法中。
  
  widget初始化方法：
  ```js
@@ -175,9 +180,9 @@ es5widget.init(map, widgetCfg, './') //tip: 第3个参数支持定义widget目�
 ```
 
 ### 3.1 widget的管理
-在外部调用widget功能，都是通过[es5widget静态类](http://mars2d.cn/api/widget.html)来统一管理的，更多方法可以参阅该类的API文档。
+在外部调用widget功能，都是通过[es5widget静态类](http://mars2d.cn/api/)来统一管理的，更多方法可以参阅该类的API文档。
  
-比如激活widet：在需要外部使用的地方通过 es5widget.activate([参数](http://mars2d.cn/api/widget.html#.WidgetOptions)) 来激活widget模块, 参数支持多种模式可多样化兼容使用, 比如：
+比如激活widet：在需要外部使用的地方通过 es5widget.activate([参数](http://mars2d.cn/api/)) 来激活widget模块, 参数支持多种模式可多样化兼容使用, 比如：
  ```js
 //常用，直接使用uri
 es5widget.activate("widgets/bookmark/widget.js"); 
@@ -189,7 +194,7 @@ es5widget.activate({name:"书签", uri: "widgets/bookmark/widget.js "});
 
 ### 4. 单个widget模块组成
 
-每个widget模块必须存在 widget.js 文件，该文件内部定义了一个继承了 [BaseWidget类](http://mars2d.cn/api/BaseWidget.html)的子类。
+每个widget模块必须存在 widget.js 文件，该文件内部定义了一个继承了 [BaseWidget类](http://mars2d.cn/api/)的子类。
 
 类内最重要的几个属性和方法如下：
 |  分类  |名称  | 功能| 
@@ -273,7 +278,7 @@ widget激活后页面执行流程:
  当还没有菜单时，需要测试widget功能，可以2种方式：
 
  一是在url中传入widget参数方式激活对应widget来测试.比如：
- > [http://mars2d.cn/project/jcxm/index.html?widget=widgets/plot/widget.js](http://mars2d.cn/project/jcxm/index.html?widget=widgets/plot/widget.js)
+ > [http://localhost:8080/?widget=widgets/plot/widget.js](http://localhost:8080/?widget=widgets/plot/widget.js)
  
  二是在widget.json中可以加配置` "debugger": true,`  打开 widget测试栏 功能，方便测试及触发激活widget，发布的正式版本记得改回 false 或删除。
 ```json
@@ -297,23 +302,25 @@ widget激活后页面执行流程:
 }
 ```
 运行后效果：
-![image](/dev/img/guide/project-widget-testbar.jpg) 
+![image](http://mars2d.cn/dev/img/guide/project-widget-testbar.jpg)
 
 
 ## 4.4 向widget传值示例
  
-在qyPoint模块中(widgetsTS\qyPoint\widget.js)单击地图上的点后，激活弹出详情窗口qyDetailsView模块
+> 以下 4.4、4.5 的示例来自完整版项目，开源基础项目中未包含这些业务模块，仅用于说明传值和事件用法；真实事件写法可参考本目录 `widgets/centerXY`、`widgets/manageLayers`。
+
+在完整版项目的 qyPoint 模块（`widgets/qyPoint/widget.js`）中，单击地图上的点后激活弹出详情窗口 qyDetailsView 模块
 
   ```js  
 showDetails(item) { 
       es5widget.activate({
-         uri: 'widgetsTS/qyDetailsView/widget.js',
+         uri: 'widgets/qyDetailsView/widget.js',
          dataQy: item,
       })
 }
 ```
 
-qyDetailsView模块(widgetsTS\qyDetailsView\widget.js)中通过this.config获取传过来的值
+qyDetailsView 模块（`widgets/qyDetailsView/widget.js`）中通过 this.config 获取传过来的值
 
 ```js  
 getData() {
@@ -345,7 +352,7 @@ parent.es5widget.on('centerXY', function (event) {
 
 下面演示在【POI查询栏】单击查询按钮后勾选【图层控制】面板中的文庙图层。
 
- ![image](/dev/img/guide/project-widget-fire.jpg) 
+ ![image](http://mars2d.cn/dev/img/guide/project-widget-fire.jpg)
 
 
 
@@ -376,7 +383,7 @@ A、B两个都是iframe弹窗模式的widget模块时，在A模块中的view.htm
 > 【主页面】widget.js都在index.html主页面; 【iframe子页面】 2个view.html（含view.js）是iframe子页面。
  
 如果不用事件时，其调用流程是下图过程：
- ![image](/dev/img/guide/project-widget-2view.jpg) 
+ ![image](http://mars2d.cn/dev/img/guide/project-widget-2view.jpg)
  
 
 如果通过事件方式可以下面的方式：
@@ -403,7 +410,7 @@ parent.es5widget.on('widget2widget', function (event) {
 > _example模块 => 已有的widgets模块 => 编写全新的widget
  
 
- ![image](/dev/img/guide/project-widget-example.jpg) 
+ ![image](http://mars2d.cn/dev/img/guide/project-widget-example.jpg)
  
  
 

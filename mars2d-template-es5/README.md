@@ -36,7 +36,7 @@ npm run serve    # http://localhost:8081
 
 ### 运行效果
 
-[在线体验](http://marsgis.gitee.io/mars2d-es5-template)
+启动本地服务后访问 <http://localhost:8081> 查看页面。
  
 
 ## 压缩及混淆

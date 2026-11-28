@@ -44,7 +44,23 @@ Ports are fixed per project so several templates can run at the same time. Chang
 
 ## Quick start
 
-Requirements: **Node.js 22.22.3+** (required by Angular 22; Node 24 LTS recommended. Vite 8 projects need 20.19+, ES5 projects 18+), npm 10+, and a modern browser.
+Requirements: **Node.js ^22.22.3, ^24.15.0 or >=26.0.0** (required by Angular 22; Node 24 LTS recommended. Vite 8 projects need 20.19+, ES5 projects 18+), npm 10+, and a modern browser.
+
+Get the code:
+
+```bash
+git clone https://github.com/marsgis/mars2d-templates.git
+cd mars2d-templates
+```
+
+In mainland China you can use the Gitee mirror:
+
+```bash
+git clone https://gitee.com/marsgis/mars2d-templates.git
+cd mars2d-templates
+```
+
+Then run any project:
 
 ```bash
 cd mars2d-template-vue
@@ -95,7 +111,10 @@ Each sub-directory is a standalone project with its own `package.json`, configur
 - Mars2D website: <http://mars2d.cn>
 - Documentation: <http://mars2d.cn/docs/>
 - API reference: <http://mars2d.cn/api/>
-- Open-source projects: <https://github.com/marsgis/mars2d>
+- Mars2D open-source repositories (three in total):
+  - [mars2d](https://github.com/marsgis/mars2d): SDK repository and open-source navigation
+  - [mars2d-example](https://github.com/marsgis/mars2d-example): feature examples (Vue 3)
+  - [mars2d-templates](https://github.com/marsgis/mars2d-templates): this repository, project templates for multiple stacks
 
 ## License
 
