@@ -8,37 +8,36 @@
     "lint": "eslint ./widgets*/**/*.{js,html} ./js/**/*.js --fix",
     "serve": "http-server",
     "serve:dist": "http-server ./dist",
-    "build": "gulp build"
+    "build": "gulp build && node build/strip-dev-block.js"
   },
   "devDependencies": {
-    "http-server": "^14.1.1",
-    "@babel/core": "^8.0.7",
-    "@babel/eslint-parser": "^8.0.7",
-    "@babel/plugin-transform-runtime": "^8.0.6",
-    "@babel/preset-env": "^8.0.7",
-    "@babel/runtime": "^8.0.7",
+    "@babel/core": "8.0.7",
+    "@babel/eslint-parser": "8.0.7",
+    "@babel/plugin-transform-runtime": "8.0.6",
+    "@babel/preset-env": "8.0.7",
+    "@babel/runtime": "8.0.7",
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.12.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-html": "^8.2.1",
-    "eslint-plugin-prettier": "^5.5.6",
-    "globals": "^17.13.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "globals": "^17.14.0",
     "gulp": "^5.0.1",
     "gulp-babel": "^8.1.0",
     "gulp-cheerio": "^1.0.0",
     "gulp-clean-css": "^4.3.0",
     "gulp-concat": "^2.6.1",
-    "gulp-header": "^2.0.12",
-    "gulp-htmlmin": "^5.0.1",
+    "gulp-html-minifier-terser": "^8.0.0",
     "gulp-plumber": "^1.2.1",
     "gulp-uglify": "^3.0.2",
-    "gulp-utf8-convert": "0.0.7",
-    "javascript-obfuscator": "^5.10.0",
+    "http-server": "^14.1.1",
+    "iconv-lite": "^0.7.0",
+    "javascript-obfuscator": "^5.11.0",
     "plugin-error": "^2.0.1",
+    "prettier": "^3.10.1",
     "uglify-js": "^3.19.3",
     "vinyl": "^3.0.1",
-    "vinyl-sourcemaps-apply": "^0.2.1",
-    "prettier": "^3.9.10"
+    "vinyl-sourcemaps-apply": "^0.2.1"
   },
   "repository": {
     "type": "git",
@@ -58,5 +57,10 @@
   ],
   "author": "Mars2D",
   "license": "Apache-2.0",
-  "homepage": "http://mars2d.cn"
+  "homepage": "http://mars2d.cn",
+  "overrides": {
+    "gulp-cheerio": {
+      "cheerio": "^1.2.0"
+    }
+  }
 }

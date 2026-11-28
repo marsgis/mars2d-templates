@@ -3,13 +3,13 @@
  */
 
 import { emptyDir, createWriteStream, readFile, copy, remove } from 'fs-extra'
-import { join, resolve } from 'path'
+import { join, resolve, sep } from 'path'
 import { promisify } from 'util'
 import { pipeline } from 'stream'
 import { app, BrowserWindow } from 'electron'
 import { gt } from 'semver'
 import { createHmac } from 'crypto'
-import extract from 'extract-zip'
+import AdmZip from 'adm-zip'
 import { version } from '../../../package.json'
 import { hotPublishConfig } from '../config/hotPublish'
 import axios from 'axios'
@@ -71,7 +71,16 @@ export const updater = async (windows?: BrowserWindow) => {
         const sha256 = hash(buffer)
         if (sha256 !== res.data.hash) throw new Error('sha256 error')
         const appPathTemp = join(updatePath, 'temp')
-        await extract(filePath, { dir: appPathTemp })
+        // 使用 adm-zip 解压并校验条目路径，避免压缩包内 ../ 或绝对路径写出目录
+        const zip = new AdmZip(filePath)
+        const tempRoot = resolve(appPathTemp)
+        for (const entry of zip.getEntries()) {
+            const target = resolve(tempRoot, entry.entryName)
+            if (target !== tempRoot && !target.startsWith(tempRoot + sep)) {
+                throw new Error('压缩包包含非法路径: ' + entry.entryName)
+            }
+        }
+        zip.extractAllTo(tempRoot, true)
         updateInfo.status = 'moving'
         if (windows) windows.webContents.send('hot-update-status', updateInfo);
         await remove(join(`${appPath}`, 'dist'));

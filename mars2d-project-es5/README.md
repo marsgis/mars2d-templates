@@ -102,8 +102,6 @@ widget模块化设计方式是我们在2016年设计的一种基于传统JS的�
  ![image](http://mars2d.cn/dev/img/guide/start-example-run.jpg) 
 
 
-> 本模板已收录于 [mars2d-templates](../README.md) 仓库的 `mars2d-project-es5/` 目录，下文命令均在该目录内执行；也可以只拷贝该目录，作为独立项目使用。
-
 ### 运行方式2：运行npm命令
 
 #### 首次运行前安装依赖
@@ -119,8 +117,6 @@ npm i --registry=https://registry.npmmirror.com
 ```
 npm run serve
 ```
-
-启动后访问 <http://localhost:8080/>。
 
 #### 编译构建
 ```

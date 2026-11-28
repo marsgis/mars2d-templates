@@ -7,7 +7,6 @@ import { deleteSync } from 'del'
 import { build } from 'vite'
 import chalk from 'chalk'
 import { rollup, OutputOptions } from 'rollup'
-import Multispinner from 'multispinner'
 import rollupOptions from './rollup.config.mts'
 import { okayLog, errorLog, doneLog } from './log/index.mts'
 
@@ -30,28 +29,27 @@ function unionBuild() {
     if (process.env.BUILD_TARGET === 'clean' || process.env.BUILD_TARGET === 'onlyClean') clean()
 
     const tasks = ['main', 'renderer']
-    const m = new Multispinner(tasks, {
-        preText: 'building',
-        postText: 'process'
-    })
+    const finished = new Set<string>()
     let results = ''
 
-    m.on('success', () => {
+    const markSuccess = (task: string) => {
+        finished.add(task)
+        if (finished.size < tasks.length) return
         process.stdout.write('\x1B[2J\x1B[0f')
         console.log(`\n\n${results}`)
         console.log(`${okayLog}take it away ${chalk.yellow('`electron-builder`')}\n`)
         process.exit()
-    })
+    }
 
     rollup(mainOpt)
         .then(build => {
             results += `${doneLog}MainProcess build success` + '\n\n'
             build.write(mainOpt.output as OutputOptions).then(() => {
-                m.success('main')
+                markSuccess('main')
             })
         })
         .catch(error => {
-            m.error('main')
+            console.error('main process build failed')
             console.log(`\n  ${errorLog}failed to build main process`)
             console.error(`\n${error}\n`)
             process.exit(1)
@@ -59,9 +57,9 @@ function unionBuild() {
 
     build({ configFile: join(import.meta.dirname, 'vite.config.mts') }).then(res => {
         results += `${doneLog}RendererProcess build success` + '\n\n'
-        m.success('renderer')
+        markSuccess('renderer')
     }).catch(err => {
-        m.error('renderer')
+        console.error('renderer process build failed')
         console.log(`\n  ${errorLog}failed to build renderer process`)
         console.error(`\n${err}\n`)
         process.exit(1)

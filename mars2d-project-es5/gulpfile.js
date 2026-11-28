@@ -6,10 +6,9 @@ const gulp = require("gulp")
 const babel = require("gulp-babel")
 const plumber = require("gulp-plumber")
 const babelCore = require("@babel/core")
-const utf8Convert = require("gulp-utf8-convert")
 const uglify = require("gulp-uglify")
-const header = require("gulp-header")
-const htmlmin = require("gulp-htmlmin")
+const htmlmin = require("gulp-html-minifier-terser")
+const iconv = require("iconv-lite")
 const cheerio = require("gulp-cheerio")
 const cssmin = require("gulp-clean-css")
 const obfuscator = require("javascript-obfuscator")
@@ -22,6 +21,43 @@ const applySourceMap = require("vinyl-sourcemaps-apply")
 
 const fs = require("fs")
 const path = require("path")
+
+// 替代 gulp-utf8-convert：检测非 UTF-8 文本并按 GBK 转码，避免引入停维护的 gulp-util
+function ensureUtf8(onMismatch) {
+  return new Transform({
+    objectMode: true,
+    transform(file, enc, cb) {
+      if (file.isNull() || !file.isBuffer()) return cb(null, file)
+      const ext = path.extname(file.path).toLowerCase()
+      if (!/^\.(js|ts|css|less|html?|json|xml)$/.test(ext)) return cb(null, file)
+      try {
+        new TextDecoder("utf-8", { fatal: true }).decode(file.contents)
+      } catch (e) {
+        onMismatch && onMismatch(file.path)
+        try {
+          file.contents = Buffer.from(iconv.decode(file.contents, "gbk"), "utf8")
+        } catch (err) {
+          console.log("convert encoding to utf8 failed : " + err)
+        }
+      }
+      cb(null, file)
+    }
+  })
+}
+
+// 替代 gulp-header：仅支持本脚本使用的 <%= date %> 占位符
+function prependHeader(template, data) {
+  const text = template.replace(/<%=\s*(\w+)\s*%>/g, (m, key) => (data[key] == null ? "" : data[key]))
+  return new Transform({
+    objectMode: true,
+    transform(file, enc, cb) {
+      if (file.isNull()) return cb(null, file)
+      file.contents = Buffer.concat([Buffer.from(text), file.contents])
+      cb(null, file)
+    }
+  })
+}
+
 
 //////////////////////////以下参数可以根据实际情况调整/////////////////////
 const copyright = "版权所有 http://mars2d.cn"
@@ -139,10 +175,8 @@ gulp.task("build", (done) => {
             })
           )
           .pipe(
-            utf8Convert({
-              encNotMatchHandle: function (file) {
-                throwOnlyCopy(srcPath, srcFile, outFilePath, " 编码可能不是utf-8，避免乱码请检查！")
-              }
+            ensureUtf8(function () {
+              throwOnlyCopy(srcPath, srcFile, outFilePath, " 编码可能不是utf-8，避免乱码请检查！")
             })
           )
           .pipe(
@@ -158,8 +192,8 @@ gulp.task("build", (done) => {
               throwOnlyCopy(srcPath, srcFile, outFilePath, err)
             })
           )
-          .pipe(optsObfuscator.compact ? obfuscatorGulp(optsObfuscator) : header(banner, bannerData))
-          .pipe(header(banner, bannerData))
+          .pipe(optsObfuscator.compact ? obfuscatorGulp(optsObfuscator) : prependHeader(banner, bannerData))
+          .pipe(prependHeader(banner, bannerData))
           .pipe(gulp.dest(outFilePath))
         break
       case ".html":
@@ -175,10 +209,8 @@ gulp.task("build", (done) => {
             })
           )
           .pipe(
-            utf8Convert({
-              encNotMatchHandle: function (file) {
-                throwOnlyCopy(srcPath, srcFile, outFilePath, " 编码可能不是utf-8，避免乱码请检查！")
-              }
+            ensureUtf8(function () {
+              throwOnlyCopy(srcPath, srcFile, outFilePath, " 编码可能不是utf-8，避免乱码请检查！")
             })
           )
           .pipe(
@@ -226,7 +258,7 @@ gulp.task("build", (done) => {
               minifyCSS: true //压缩html中的css代码
             })
           )
-          .pipe(header(bannerHtml, bannerData))
+          .pipe(prependHeader(bannerHtml, bannerData))
           .pipe(gulp.dest(outFilePath))
         break
       case ".css":
@@ -242,10 +274,8 @@ gulp.task("build", (done) => {
             })
           )
           .pipe(
-            utf8Convert({
-              encNotMatchHandle: function (file) {
-                throwOnlyCopy(srcPath, srcFile, outFilePath, " 编码可能不是utf-8，避免乱码请检查！")
-              }
+            ensureUtf8(function () {
+              throwOnlyCopy(srcPath, srcFile, outFilePath, " 编码可能不是utf-8，避免乱码请检查！")
             })
           )
           .pipe(
@@ -255,7 +285,7 @@ gulp.task("build", (done) => {
               keepSpecialComments: "*" //保留所有特殊前缀 当你用autoprefixer生成的浏览器前缀，如果不加这个参数，有可能将会删除你的部分前缀
             })
           )
-          .pipe(header(banner, bannerData))
+          .pipe(prependHeader(banner, bannerData))
           .pipe(gulp.dest(outFilePath))
         break
       default:
