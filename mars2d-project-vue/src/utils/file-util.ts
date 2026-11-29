@@ -58,7 +58,7 @@ export function saveGeoJSON2Kml(geojson: string, options: any): any {
     documentName: "Mars2D标绘数据文件",
     documentDescription: "标绘数据 by mars2d.cn",
     simplestyle: true,
-    ...options
+    ...options,
   })
   return kml
 }

@@ -79,6 +79,7 @@ const noCopyPathDef = [
   "/node_modules/",
   "/CesiumUnminified/",
   "/.eslintrc",
+  "/eslint.config.js",
   "/.editorconfig",
   "/.eslintignore",
   "/.prettierrc",
@@ -135,6 +136,11 @@ var optsObfuscator = {
 const fileList = []
 gulp.task("build", (done) => {
   // console.log('--------代码编译开始--------');
+
+  // 每次构建先清理 dist，避免已删除/改名的文件残留在发布产物中
+  if (fs.existsSync(distPath)) {
+    fs.rmSync(distPath, { recursive: true, force: true })
+  }
 
   console.log("开始处理目录：" + srcPath)
   console.log("生成至目录：" + distPath)

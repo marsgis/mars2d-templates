@@ -51,7 +51,7 @@ export function addLayer(layer: any) {
 export function getLayers() {
   return map.getLayers({
     basemaps: true, // 是否取config.json中的basempas
-    layers: true // 是否取config.json中的layers
+    layers: true, // 是否取config.json中的layers
   })
 }
 

@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 // kml-geojson 的源码使用无扩展名的 ESM 相对导入，Vite 直接解析会失败；本用例只覆盖 readJSON
 vi.mock("kml-geojson", () => ({
   toKml: vi.fn(() => "<kml />"),
-  toGeoJSON: vi.fn(() => ({}))
+  toGeoJSON: vi.fn(() => ({})),
 }))
 import { readJSON } from "@mars/utils/file-util"
 

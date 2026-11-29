@@ -13,8 +13,8 @@ export default defineComponent({
   props: {
     value: {
       type: String,
-      default: "#FFFFFF"
-    }
+      default: "#FFFFFF",
+    },
   },
   emits: ["update:value", "change"],
   setup(props, context) {
@@ -24,9 +24,9 @@ export default defineComponent({
     }
     return {
       color,
-      changeColor
+      changeColor,
     }
-  }
+  },
 })
 </script>
 <style lang="less" scoped>

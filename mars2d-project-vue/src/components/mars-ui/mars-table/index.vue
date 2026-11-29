@@ -16,9 +16,9 @@ export default defineComponent({
 
     return {
       attrs,
-      slots
+      slots,
     }
-  }
+  },
 })
 </script>
 <style lang="less" scoped></style>

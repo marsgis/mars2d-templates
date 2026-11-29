@@ -1,6 +1,5 @@
 <template>
-  <a-form :class="{ 'mars-gui-form': true, 'pad-none': props.noPadding }" :label-col="labelCol"
-    :wrapper-col="wrapperCol">
+  <a-form :class="{ 'mars-gui-form': true, 'pad-none': props.noPadding }" :label-col="labelCol" :wrapper-col="wrapperCol">
     <template v-for="(item, i) in renderOptions" :key="i">
       <a-form-item v-if="(item.show as any)(attrForm)" :label="item.label">
         <div :style="getItemStyle(item)">
@@ -13,7 +12,8 @@
             :range="item.range || false"
             :options="item.data || []"
             :units="item.units"
-            @change="itemChange(item)">
+            @change="itemChange(item)"
+          >
           </component>
           <span v-if="item.extraAfter" class="extra_follow_close">{{ item.extraAfter }}</span>
         </div>
@@ -111,7 +111,7 @@ defineExpose({
   },
   getValues() {
     return attrForm.value
-  }
+  },
 })
 
 const getItemStyle = ({ extraWidth, extra, label }: GuiItem) => {
@@ -120,14 +120,14 @@ const getItemStyle = ({ extraWidth, extra, label }: GuiItem) => {
   }
   return extra !== undefined
     ? {
-      width: `calc(100% - ${extraWidth || extraWidth === 0 ? extraWidth : 100}px)`,
-      display: "inline-block",
-      marginRight: "6px"
-    }
+        width: `calc(100% - ${extraWidth || extraWidth === 0 ? extraWidth : 100}px)`,
+        display: "inline-block",
+        marginRight: "6px",
+      }
     : {
-      display: "inline-block",
-      width: "100%"
-    }
+        display: "inline-block",
+        width: "100%",
+      }
 }
 
 function getComponent(type: keyof typeof components) {
@@ -181,7 +181,7 @@ function itemChange(item: GuiItem) {
 </script>
 <script lang="ts">
 export default {
-  name: "mars-gui"
+  name: "mars-gui",
 }
 </script>
 

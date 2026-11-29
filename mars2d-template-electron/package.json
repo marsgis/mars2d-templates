@@ -57,10 +57,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/marsgis/mars2d-electron.git"
+    "url": "https://github.com/marsgis/mars2d-templates.git"
   },
   "bugs": {
-    "url": "https://github.com/marsgis/mars2d-electron/issues",
+    "url": "https://github.com/marsgis/mars2d-templates/issues",
     "email": "wh@marsgis.cn"
   },
   "keywords": [

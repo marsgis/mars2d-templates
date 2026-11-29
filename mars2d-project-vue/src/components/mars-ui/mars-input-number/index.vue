@@ -1,5 +1,5 @@
 <template>
-  <a-input-number class="mars-input-number" :class='{"unit-class": attrs["addon-after"]}' v-bind="attrs" :precision="attrs.tofixed">
+  <a-input-number class="mars-input-number" :class="{ 'unit-class': attrs['addon-after'] }" v-bind="attrs" :precision="attrs.tofixed">
     <template v-for="(comp, name) in slots" :key="name" v-slot:[name]>
       <component :is="comp" />
     </template>
@@ -17,9 +17,9 @@ export default defineComponent({
     // 在style.js中配置 toFixed 用于控制保留小数位数
     return {
       slots,
-      attrs
+      attrs,
     }
-  }
+  },
 })
 </script>
 <style lang="less" scoped>
@@ -71,7 +71,7 @@ export default defineComponent({
   background-color: var(--mars-control-bg);
 }
 :deep(.ant-input-number) {
-  border-color: transparent
+  border-color: transparent;
 }
 :deep(.ant-input-number-group-addon) {
   border-radius: 0px !important;

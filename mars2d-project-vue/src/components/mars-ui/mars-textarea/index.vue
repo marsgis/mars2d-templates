@@ -15,9 +15,9 @@ export default defineComponent({
     const slots = useSlots()
     return {
       attrs,
-      slots
+      slots,
     }
-  }
+  },
 })
 </script>
 <style lang="less" scoped>

@@ -62,7 +62,7 @@ import {
   Upload,
   Card,
   Image,
-  Empty
+  Empty,
 } from "ant-design-vue"
 
 import "./mars-echarts"
@@ -94,7 +94,7 @@ const components = [
   MarsSlider,
   MarsGui,
   MarsTable,
-  MarsColor
+  MarsColor,
 ]
 
 let marsUIConfig: Record<string, any>

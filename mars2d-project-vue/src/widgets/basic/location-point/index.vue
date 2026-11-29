@@ -106,7 +106,7 @@ const formState: UnwrapRef<FormState> = reactive({
   wdMinute: 0,
   wdSecond: 0,
   gk6X: 0,
-  gk6Y: 0
+  gk6Y: 0,
 })
 
 // 全局中间变量

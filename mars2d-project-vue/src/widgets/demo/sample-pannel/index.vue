@@ -23,7 +23,7 @@ interface FormState {
   extent: string
 }
 const formState = reactive<FormState>({
-  extent: ""
+  extent: "",
 })
 
 // 渲染模型

@@ -1,12 +1,10 @@
-/dist/*
-!.github/**/
-!.vscode/**/
-.local
-.output.js
-/node_modules/**
+# 依赖与构建产物
+node_modules/
+dist/
+coverage/
 
-**/*.svg
-**/*.sh
+# 本地 SDK 依赖
+packages/
 
-src/**/*.scss
-src/**/*.css
+# 锁文件由 npm 生成
+package-lock.json

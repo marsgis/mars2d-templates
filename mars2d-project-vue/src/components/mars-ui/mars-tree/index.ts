@@ -19,8 +19,8 @@ const MarsTree = defineComponent({
             icon: "bring-to-front",
             width: "14",
             theme: "outline",
-            key: new Date().getTime()
-          })
+            key: new Date().getTime(),
+          }),
         ]
       } else if (!expanded) {
         return [h(Icon, { icon: "folder-close", width: "14", theme: "outline", key: new Date().getTime() })]
@@ -35,14 +35,14 @@ const MarsTree = defineComponent({
           showIcon: true,
           showLine: false, // 连接线
           ...context.attrs,
-          ...props
+          ...props,
         },
         {
           icon: ({ isLeaf, expanded, data }: any) => h("span", null, icon(isLeaf, expanded, data.group)),
-          ...context.slots
+          ...context.slots,
         }
       )
-  }
+  },
 })
 
 export function install(app: App): App {

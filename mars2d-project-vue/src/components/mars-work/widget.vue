@@ -20,13 +20,13 @@ export default defineComponent({
       if (widget.meta && widget.meta.props) {
         attr = {
           ...attr,
-          ...widget.meta.props
+          ...widget.meta.props,
         }
       }
       if (widget.data && widget.data.props) {
         attr = {
           ...attr,
-          ...widget.data.props
+          ...widget.data.props,
         }
       }
       return attr
@@ -34,8 +34,8 @@ export default defineComponent({
 
     return {
       attrs,
-      getWidgetAttr
+      getWidgetAttr,
     }
-  }
+  },
 })
 </script>

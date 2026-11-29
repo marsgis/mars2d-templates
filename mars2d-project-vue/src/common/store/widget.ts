@@ -58,7 +58,7 @@ export const injectState = (options: StoreOptions<WidgetState>): Store<WidgetSta
   const defaultOption = {
     autoDisable: true,
     disableOther: false,
-    ...options.state.defaultOption
+    ...options.state.defaultOption,
   }
   const openAtStart = options.state.openAtStart
   {
@@ -69,9 +69,9 @@ export const injectState = (options: StoreOptions<WidgetState>): Store<WidgetSta
         ...item,
         meta: {
           ...defaultOption.meta,
-          ...item.meta
+          ...item.meta,
         },
-        key: uuidV4()
+        key: uuidV4(),
       }
     })
     options.state.widgets = widgets
@@ -81,10 +81,10 @@ export const injectState = (options: StoreOptions<WidgetState>): Store<WidgetSta
       widgets: [],
       openAtStart: [],
       ...options.state,
-      defaultOption
+      defaultOption,
     },
     getters: {
-      ...options.getters
+      ...options.getters,
     },
     mutations: {
       addAlive(state, value: string) {
@@ -92,7 +92,7 @@ export const injectState = (options: StoreOptions<WidgetState>): Store<WidgetSta
           state.openAtStart.push(value)
         }
       },
-      ...options.mutations
+      ...options.mutations,
     },
     actions: {
       activate({ commit, state, dispatch }, widget: any) {
@@ -165,8 +165,8 @@ export const injectState = (options: StoreOptions<WidgetState>): Store<WidgetSta
           }
         })
       },
-      ...options.actions
-    }
+      ...options.actions,
+    },
   })
 }
 
@@ -234,7 +234,7 @@ export function useWidget() {
             widgetEvent.off(currentWidget.name, callback)
           }
         })
-      }
+      },
     }
   }
   return {
@@ -255,7 +255,7 @@ export function useWidget() {
           onUnmounted(() => {
             widgetEvent.off(widget.name, callback)
           })
-        }
+        },
       }
     },
     setVisible(name: string, visible: boolean) {
@@ -308,6 +308,6 @@ export function useWidget() {
     // 关闭释放所有widget ，hasAll传true值强制释放所有widget(默认autoDisable为false的widet不会释放)
     disableAll: (hasAll = false) => {
       store.dispatch("disableAll", hasAll)
-    }
+    },
   }
 }

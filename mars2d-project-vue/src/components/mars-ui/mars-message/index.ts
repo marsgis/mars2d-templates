@@ -13,7 +13,7 @@ import "./message.less"
  */
 
 message.config({
-  top: `100px`
+  top: `100px`,
 })
 export const $message = (msg: string, type: keyof typeof message = "info") => {
   if (message[type] && typeof message[type] === "function") {
@@ -21,7 +21,7 @@ export const $message = (msg: string, type: keyof typeof message = "info") => {
     return func({
       class: "mars-message",
       icon: h(MarsIcon, { icon: "remind", theme: "filled", size: "16", fill: "#008aff" }),
-      content: msg
+      content: msg,
     })
   } else {
     return Promise.reject(new Error("当前环境不支持该提示类型"))

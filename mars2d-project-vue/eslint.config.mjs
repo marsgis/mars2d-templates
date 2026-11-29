@@ -8,7 +8,7 @@ import { defineConfigWithVueTs, vueTsConfigs } from "@vue/eslint-config-typescri
 // 旧 .eslintrc.json 的 rules/overrides 分别在独立配置对象里覆盖，插件需在同一对象中声明
 const plugins = {
   "@stylistic": stylistic,
-  "@typescript-eslint": tseslint
+  "@typescript-eslint": tseslint,
 }
 
 // Vue 编译宏，沿用旧 .eslintrc.json 的 globals 清单
@@ -16,7 +16,7 @@ const vueGlobals = {
   defineProps: "readonly",
   defineEmits: "readonly",
   defineExpose: "readonly",
-  withDefaults: "readonly"
+  withDefaults: "readonly",
 }
 
 // 规则由旧 .eslintrc.json 平移，语义不变；ESLint 10 已移除的格式化规则改用 @stylistic 实现
@@ -43,7 +43,8 @@ const projectRules = {
 
   "@stylistic/padded-blocks": "off",
   "global-require": "off",
-  "@stylistic/comma-dangle": "error",
+  // 排版交给 Prettier：尾逗号由 .prettierrc 的 trailingComma 决定，ESLint 不重复判定
+  "@stylistic/comma-dangle": "off",
   "valid-jsdoc": "off",
   "@typescript-eslint/no-unused-expressions": "off",
   "consistent-return": "off",
@@ -85,7 +86,7 @@ const projectRules = {
   "no-func-assign": "error",
   "no-nested-ternary": "error",
   "@stylistic/no-multiple-empty-lines": ["error", { max: 3 }],
-  "new-cap": "off"
+  "new-cap": "off",
 }
 
 export default defineConfigWithVueTs(
@@ -106,8 +107,8 @@ export default defineConfigWithVueTs(
       "Dockerfile",
       "**/*.md",
       "**/*.woff",
-      "**/*.ttf"
-    ]
+      "**/*.ttf",
+    ],
   },
   ...neostandard(),
   pluginVue.configs["flat/essential"],
@@ -115,7 +116,7 @@ export default defineConfigWithVueTs(
   {
     plugins,
     linterOptions: {
-      reportUnusedDisableDirectives: "off"
+      reportUnusedDisableDirectives: "off",
     },
     languageOptions: {
       ecmaVersion: "latest",
@@ -123,9 +124,9 @@ export default defineConfigWithVueTs(
       globals: {
         ...globals.browser,
         ...globals.node,
-        ...vueGlobals
-      }
+        ...vueGlobals,
+      },
     },
-    rules: projectRules
+    rules: projectRules,
   }
 )

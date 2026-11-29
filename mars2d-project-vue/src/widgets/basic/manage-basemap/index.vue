@@ -8,8 +8,7 @@
     </template>
 
     <ul class="basemap">
-      <li v-for="(item, i) in baseMaps" :key="i" class="basemap-card" :class="{ 'active-card': active === item.id }"
-        @click="changeBaseMaps(item)">
+      <li v-for="(item, i) in baseMaps" :key="i" class="basemap-card" :class="{ 'active-card': active === item.id }" @click="changeBaseMaps(item)">
         <img class="icon" :src="`${item.options.icon || 'img/basemaps/bingAerial.png'}`" loading="lazy" />
         <div class="name">{{ item.name }}</div>
       </li>
@@ -45,7 +44,7 @@ function initData(e: any) {
     return {
       name: m.name,
       id: m.id,
-      options: markRaw(m.options)
+      options: markRaw(m.options),
     }
   })
 

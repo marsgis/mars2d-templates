@@ -15,35 +15,35 @@ export default ({ mode }: ConfigEnv) => {
     base: ENV.VITE_BASE_URL,
     server: {
       host: "localhost",
-      port: 2002
+      port: 2002,
     },
     define: {
       "process.env": {
         mode,
-        BASE_URL: ENV.VITE_BASE_URL
-      }
+        BASE_URL: ENV.VITE_BASE_URL,
+      },
     },
     resolve: {
       alias: {
-        "@mars": path.join(import.meta.dirname, "src")
+        "@mars": path.join(import.meta.dirname, "src"),
       },
-      extensions: [".js", ".ts", ".jsx", ".tsx", ".json"]
+      extensions: [".js", ".ts", ".jsx", ".tsx", ".json"],
     },
     optimizeDeps: {
-      include: ["kml-geojson", "mars2d"]
+      include: ["kml-geojson", "mars2d"],
     },
     json: {
       // 支持从 .json 文件中进行按名导入
       namedExports: true,
-      stringify: false
+      stringify: false,
     },
     css: {
       preprocessorOptions: {
         less: {
           javascriptEnabled: true,
-          additionalData: `@import "${path.resolve(import.meta.dirname, "src/components/mars-ui/base.less")}";`
-        }
-      }
+          additionalData: `@import "${path.resolve(import.meta.dirname, "src/components/mars-ui/base.less")}";`,
+        },
+      },
     },
     build: {
       // 输出路径
@@ -56,7 +56,7 @@ export default ({ mode }: ConfigEnv) => {
       sourcemap: false,
       // 自定义rollup-commonjs插件选项
       commonjsOptions: {
-        include: /node_modules|packages/
+        include: /node_modules|packages/,
       },
       // 静态资源目录
       assetsDir: "assets",
@@ -65,7 +65,7 @@ export default ({ mode }: ConfigEnv) => {
       // 自定义底层的 Rollup 打包配置
       rollupOptions: {
         input: {
-          index: path.resolve(import.meta.dirname, "index.html")
+          index: path.resolve(import.meta.dirname, "index.html"),
         },
         // 此处可排除不打包mars2d相关资源，需要在html中手动引入相关资源
         // external: ["./leaflet", "./mars2d"],
@@ -84,14 +84,14 @@ export default ({ mode }: ConfigEnv) => {
       terserOptions: {
         compress: {
           drop_console: true, // 在生产环境移除console.log
-          drop_debugger: true // 在生产环境移除debugger
-        }
+          drop_debugger: true, // 在生产环境移除debugger
+        },
       },
       // 设置为false 来禁用将构建好的文件写入磁盘
       write: true,
       // 默认情况下 若 outDir 在 root 目录下， 则 Vite 会在构建时清空该目录。
-      emptyOutDir: true
+      emptyOutDir: true,
     },
-    plugins: [vue()]
+    plugins: [vue()],
   })
 }

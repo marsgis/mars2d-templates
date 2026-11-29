@@ -15,9 +15,9 @@ export default defineComponent({
     const slots = useSlots()
     return {
       attrs,
-      slots
+      slots,
     }
-  }
+  },
 })
 </script>
 <style lang="less" scoped>
@@ -44,7 +44,7 @@ export default defineComponent({
   }
 
   /*滑动条 刻度点*/
-  :deep(.ant-slider-dot) { 
+  :deep(.ant-slider-dot) {
     top: 12px;
     height: 6px;
     width: 1px;

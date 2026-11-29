@@ -1,8 +1,8 @@
 
 /**
  * Mars2D地理信息平台  mars2d 免费公开版
- * 版本信息：v3.5.1
- * 编译日期：2026-11-05 08:15 ZX
+ * 版本信息：v3.5.2
+ * 编译日期：2026-11-29 08:45:35
  * 版权所有：Copyright by http://mars2d.cn
  *
  * Apache-2.0 WITH Mars2D Additional Terms | https://mars2d.cn
@@ -55,6 +55,7 @@ declare const EventType: {
   readonly end: "end";
   readonly stop: "stop";
   readonly load: "load";
+  readonly error: "error";
   readonly updatePosition: "updatePosition";
   readonly updateAttr: "updateAttr";
   readonly updateStyle: "updateStyle";
@@ -617,6 +618,7 @@ declare class ToolButton extends L.Control {
      */
     readonly container: HTMLElement | any;
     onAdd(): void | any;
+    onRemove(): void | any;
     addTo(): void | any;
     /**
      * 修改按钮标题
@@ -747,8 +749,7 @@ declare class MarsArray {
     /**
      * 从集合中移除键值对
      * 
-     * 注意：单次移除是 O(n)——按值定位（indexOf）后还要搬移数组元素。
-     * 需要一次移除多个主键时请用 {@link MarsArray#removeMany}，逐个调用会退化成 O(n²)。
+     * 读取过 {@link MarsArray#values} 后，移除需要 O(n) 同步已有数组，大批量删除宜使用 {@link MarsArray#removeMany}。
      * @param {string | number} key 主键
      * @returns {boolean} 是否移除
      */
@@ -756,8 +757,7 @@ declare class MarsArray {
     /**
      * 批量从集合中移除键值对。
      * 
-     * 一次性遍历数组完成整理（先按主键删哈希，再一次压实数组），
-     * 避免逐个 remove 时反复 indexOf + splice 造成 O(n²)；保留剩余元素的原有顺序。
+     * 先按主键删除，再一次更新值列表，保留其数组引用和剩余元素的顺序。
      * @param {(string | number)[]} keys 主键数组
      * @returns {number} 实际移除的数量
      */
@@ -1113,7 +1113,8 @@ declare class Marker extends L.Marker {
      */
     readonly container: HTMLElement | any;
     /**
-     * 获取当前图标对应DIV的高宽，返回结果示例：{width:10,height;20}
+     * 获取当前图标对应DIV的高宽，返回结果示例：{width:10,height:20}
+     * 显式 iconSize 优先；单边尺寸的另一边用 DOM 实测值补齐，未渲染时为 0
      */
     readonly divSize: any;
     /**
@@ -1123,6 +1124,7 @@ declare class Marker extends L.Marker {
     initialize(): void | any;
     onAdd(): void | any;
     onRemove(): void | any;
+    setIcon(): void | any;
     /**
      * 修改位置
      * @param {L.LatLng} latlng 经纬度对象
@@ -1273,7 +1275,6 @@ declare class BouncingMarker extends Marker {
      * @returns {BouncingMarker} bouncingMarker
      */
     toggleBouncing(): BouncingMarker | any;
-    setIcon(): void | any;
     getBouncingMarkers(): void | any;
     stopAllBouncingMarkers(): void | any;
 }
@@ -1609,6 +1610,7 @@ declare class Polyline extends L.Polyline {
      * @returns {Polyline} 当前对象本身，可以链式调用
      */
     setOffset(offset: number | any): Polyline | any;
+    beforeAdd(): void | any;
     onAdd(): void | any;
     onRemove(): void | any;
     /**
@@ -1934,6 +1936,7 @@ declare class CanvasImage extends L.Path {
      */
     readonly isAdded: boolean | any;
     initialize(): void | any;
+    onRemove(): void | any;
     /**
      * 设置 样式信息 的钩子方法
      * @param {any} newStyle 本次更新的部分样式信息,内部会合并属性
@@ -4416,7 +4419,7 @@ declare class MovingMarker extends Marker {
 }
 
 /**
- * 军事标绘 矢量对象基类
+ * 单个对象的几何计算量高于普通面，批量创建大量标绘对象时建议分帧/分批加载。
  * @param {any} options 参数对象，包括以下：
  * @param {L.LatLng[]} options.latlngs 坐标数组
  * @param {Polygon.StyleOptions} [options.style] 样式参数
@@ -5191,8 +5194,7 @@ declare namespace ArcPolyline {
 }
 
 /**
- * 雨 矢量对象
- * 说明：不支持交互
+ * 全屏粒子层：同屏建议只保留一个实例，多层叠加会显著增加全屏画布合成与粒子绘制开销。
  * @param {any} options 参数对象，包括以下：
  * @param {L.LatLng[] | any[][]} options.latlngs 坐标数组
  * @param {Rain.StyleOptions} [options.style] 样式参数
@@ -5239,8 +5241,7 @@ declare namespace Rain {
 }
 
 /**
- * 雪 矢量对象
- * 说明：不支持交互
+ * 全屏粒子层：同屏建议只保留一个实例，多层叠加会显著增加全屏画布合成与粒子绘制开销。
  * @param {any} options 参数对象，包括以下：
  * @param {L.LatLng[] | any[][]} options.latlngs 坐标数组
  * @param {Snow.StyleOptions} [options.style] 样式参数
@@ -7079,6 +7080,7 @@ declare class PbfLayer extends VectorGrid {
  * @param {number[]} [options.bbox] bbox规范的瓦片数据的矩形区域范围,与rectangle二选一即可。
  * @param {L.LatLngBounds} [options.bounds] leaflet原生写法，同rectangle或bbox
  * @param {number} [options.cellSize] 网格中瓦片的宽度和高度。
+ * @param {number} [options.updateInterval] 连续移动结束事件更新网格的最小间隔，单位为毫秒。
  * @param {string | number} [options.id] 图层id标识
  * @param {string | number} [options.pid] 图层父级的id，一般图层管理中使用
  * @param {string} [options.name] 图层名称
@@ -7096,12 +7098,14 @@ declare class VirtualGrid extends L.Layer {
         bbox?: number[];
         bounds?: L.LatLngBounds;
         cellSize?: number;
+        updateInterval?: number;
         id?: string | number;
         pid?: string | number;
         name?: string;
         show?: boolean;
         pane?: string;
       });
+    initialize(): void | any;
     /**
      * 是否已添加到地图
      */
@@ -7231,7 +7235,6 @@ declare class WfsLayer extends VirtualGrid {
      * 是否可以调整透明度
      */
     readonly hasOpacity: boolean;
-    initialize(): void | any;
     createCell(): void | any;
     cellEnter(): void | any;
     cellLeave(): void | any;
@@ -9662,8 +9665,7 @@ declare class Map extends L.Map {
     /**
      * 从地图上移除一个指定的图层
      * 
-     * 注意：每移除一个图层都会在内部图层列表里做一次 O(n) 的按值删除。
-     * 需要一次移除多个图层时请用 {@link Map#removeLayers}，循环调用在大量图层场景会退化成 O(n²)。
+     * 按图层主键更新地图索引；需要一次移除多个图层时可使用 {@link Map#removeLayers}。
      * @param {L.Layer | any} layer 图层
      * @param {boolean} [removeFromControl] 当存在layers控件时，是否从图层管理控件移除
      * @returns {Map} 当前对象本身，可以链式调用
@@ -9673,7 +9675,7 @@ declare class Map extends L.Map {
      * 批量从地图上移除图层。
      * 
      * 与逐个调用 {@link Map#removeLayer} 的结果一致（同样按图层触发 removeLayer 事件、同步图层管理控件），
-     * 区别是内部图层列表只做一次批量清理，避免大批量移除时的 O(n²)。
+     * 内部索引会先批量移除，再逐个卸载图层。
      * @param {L.Layer[]} layers 图层数组（null/undefined 元素会被忽略）
      * @param {boolean} [removeFromControl] 当存在layers控件时，是否从图层管理控件移除
      * @returns {Map} 当前对象本身，可以链式调用
@@ -10707,7 +10709,8 @@ declare namespace EchartsLayer {
 }
 
 /**
- * ArcGIS Server 动态服务图层，【需要引入mars2d-esri 插件库】
+ * ArcGIS Server 动态服务图层，
+ * 【需要引入mars2d-esri 插件库】
  * @param {any} options 参数对象，包括以下：
  * @param {string} options.url ArcGIS Server服务地址，如：https://sampleserver6.arcgisonline.com/arcgis/rest/services/Hurricanes/MapServer/
  * @param {string[]} [options.layers] 一个层id的数组，显示服务中的指定图层集合。
@@ -11772,7 +11775,7 @@ declare class QueryArcServer extends BaseClass {
      * @param {boolean} [queryOptions.page] 是否分页查询,false时不分页，一次性查询返回
      * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
      * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
-     * @returns {void} 无（请求在内部发起，本方法不返回 Promise 或 this）
+     * @returns {QueryArcServer} 当前查询实例；异步结果通过 success 或 error 回调返回。
      */
     query(queryOptions?: {
         text?: string;
@@ -11783,7 +11786,7 @@ declare class QueryArcServer extends BaseClass {
         page?: boolean;
         success?: ((...params: any[]) => any);
         error?: ((...params: any[]) => any);
-      }): void | any;
+      }): QueryArcServer | any;
     processFeatureCollection(): void | any;
     geoJsonLayer_onLoadHandler(): void | any;
     geoJsonLayer_onClickHandler(): void | any;
@@ -11853,7 +11856,7 @@ declare class QueryGeoServer extends BaseClass {
      * @param {any} [queryOptions.更多参数] WFS服务支持的其他参数，均支持
      * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
      * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
-     * @returns {void} 无（请求在内部发起，本方法不返回 Promise 或 this）
+     * @returns {QueryGeoServer} 当前查询实例；异步结果通过 success 或 error 回调返回。
      */
     query(queryOptions?: {
         text?: string;
@@ -11866,7 +11869,7 @@ declare class QueryGeoServer extends BaseClass {
         [key: string]: any;
         success?: ((...params: any[]) => any);
         error?: ((...params: any[]) => any);
-      }): void | any;
+      }): QueryGeoServer | any;
     /**
      * 查询服务，基于cql_filter条件
      * @param {any} queryOptions 查询参数
@@ -11878,7 +11881,7 @@ declare class QueryGeoServer extends BaseClass {
      * @param {any} [queryOptions.更多参数] WFS服务支持的其他参数，均支持
      * @param {((...params: any[]) => any)} [queryOptions.success] 查询完成的回调方法
      * @param {((...params: any[]) => any)} [queryOptions.error] 查询失败的回调方法
-     * @returns {void} 无（请求在内部发起，本方法不返回 Promise 或 this）
+     * @returns {QueryGeoServer} 当前查询实例；异步结果通过 success 或 error 回调返回。
      */
     queryBySql(queryOptions?: {
         cql_filter?: string;
@@ -11889,7 +11892,7 @@ declare class QueryGeoServer extends BaseClass {
         [key: string]: any;
         success?: ((...params: any[]) => any);
         error?: ((...params: any[]) => any);
-      }): void | any;
+      }): QueryGeoServer | any;
     processFeatureCollection(): void | any;
     geoJsonLayer_onLoadHandler(): void | any;
     geoJsonLayer_onClickHandler(): void | any;
@@ -12430,6 +12433,40 @@ declare class MarkerStyleConver extends BaseStyleConver {
     constructor(options: any);
     static toLeafletVal(): void | any;
     static toJSON(): void | any;
+    /**
+     * 把尺寸值转为有限数字，非法值返回 null
+     * @param {any} value 原始值（可接受数字或数字字符串）
+     * @returns {number | null} 有限数字或 null
+     */
+    static toSizeValue(value: any): number | null | any;
+    /**
+     * 规范化尺寸参数，支持 Number、Number[]、L.Point；
+     * 返回值的单边可能为 null，表示该边未指定，按内容或图片原始比例自适应
+     * @param {number | number[] | L.Point} value 尺寸值
+     * @returns {number[] | null} `[width, height]`；未指定时返回 null
+     */
+    static normalizeSize(value: number | number[] | L.Point): number[] | null | any;
+    /**
+     * 规范化锚点参数，支持 Number[]、L.Point；两维都有效才返回
+     * @param {number[] | L.Point} value 锚点值
+     * @returns {number[] | null} `[x, y]` 或 null
+     */
+    static normalizePoint(value: number[] | L.Point): number[] | null | any;
+    /**
+     * 解析样式中的图标尺寸：iconSize 优先，其次 width/height；
+     * 只给一边时另一边为 null（由内容或图片原始比例决定，运行时实测补齐）
+     * @param {Marker.StyleOptions} style 样式
+     * @returns {number[] | null} `[width, height]` 或 null
+     */
+    static resolveIconSize(style: Marker.StyleOptions | any): number[] | null | any;
+    /**
+     * 解析图标锚点：显式 iconAnchor 优先；尺寸完整时按 horizontalOrigin/verticalOrigin + offset 计算；
+     * 尺寸不完整时返回 null，等运行时实测尺寸后再定位
+     * @param {Marker.StyleOptions} style 样式
+     * @param {number[]} iconSize 已解析的尺寸
+     * @returns {number[] | null} `[x, y]` 或 null
+     */
+    static resolveIconAnchor(style: Marker.StyleOptions | any, iconSize: number[]): number[] | null | any;
     static getIconAnchor(): void | any;
     static getControlAnchor(): void | any;
     static getRotationOrigin(): void | any;
@@ -12444,6 +12481,15 @@ declare class MarkerStyleConver extends BaseStyleConver {
 declare class DivGraphicStyleConver extends MarkerStyleConver {
     constructor(options: any);
     static toLeafletVal(): void | any;
+    /**
+     * 把尺寸/锚点写入 DivIcon 参数：
+     * 未提供尺寸时显式置 null，避免 DivIcon 默认的 12×12 把内容撑成固定大小；
+     * 只给 width/height 之一时另一边由内容决定，运行时实测后补锚点。
+     * @param {any} style 样式
+     * @param {any} leafletVal Leaflet 图标参数
+     * @returns {any} 传入的 leafletVal
+     */
+    static applyDivIconMetrics(style: any, leafletVal: any): any;
     static toJSON(): void | any;
 }
 
@@ -12724,6 +12770,273 @@ declare const Token: {
         baidu?: string | string[];
         mapbox?: string;
       }) => void;
+} | any
+declare const Convert3DUtil: {
+  /**
+   * Mars3D 图层类型 -> Mars2D 图层类型。
+   * 未列出的类型（model、tileset、i3s、kml、czml、地形等）返回 null。
+   */
+  LAYER_TYPE_MAP: { [key: string]: string };
+  /**
+   * Mars3D 图形类型 -> Mars2D 图形类型（优先精确映射）。
+   * 未列出的类型按坐标形态降级为 point / polyline / polygon。
+   */
+  GRAPHIC_TYPE_MAP: { [key: string]: string };
+  /**
+   * 常见面状图形类型：这类对象即使导出的 positions 首尾未闭合，也按面降级。
+   */
+  AREA_GRAPHIC_TYPES: Set<string>;
+  TILE_COPY_KEYS: any;
+  GRAPHIC_BASE_KEYS: any;
+  LAYER_BASE_KEYS: any;
+  /**
+   * 解析字符串形式的 JSON；非字符串原样返回。
+   * @param {any | any[] | string} json 待解析内容
+   * @returns {any | any[] | null} 解析结果
+   */
+  parseJson: (json: any | any[] | string) => any | any[] | null;
+  /**
+   * 拷贝源对象上已定义的字段。
+   * @param {any} source 源对象
+   * @param {any} target 目标对象
+   * @param {string[]} keys 字段名数组
+   * @returns {void} 无
+   */
+  copyDefined: (source: any, target: any, keys: string[]) => void;
+  /**
+   * 判断一个值是否为坐标：[经度, 纬度] 数组或 { lng, lat } 对象。
+   * @param {any} value 待判断的值
+   * @returns {boolean} 是坐标时返回 true
+   */
+  isCoordinate: (value: any) => boolean;
+  /**
+   * 将 Mars3D 的坐标转为 Mars2D 的 [纬度, 经度]。
+   * @param {any[] | any} position Mars3D 坐标
+   * @returns {any[] | undefined} Mars2D 坐标
+   */
+  toLatLng: (position: any[] | any) => any[] | undefined;
+  /**
+   * 判断点位数组是否为多环结构（多边形洞）。
+   * @param {any[]} positions 点位数组
+   * @returns {boolean} 多环时返回 true
+   */
+  isNestedPositions: (positions: any[] | any) => boolean;
+  /**
+   * 判断面坐标是否首尾闭合；多环结构按闭合处理。
+   * @param {any[]} positions 点位数组
+   * @returns {boolean} 闭合时返回 true
+   */
+  isClosedPositions: (positions: any[] | any) => boolean;
+  /**
+   * 将 Mars3D 的点位数组转为 Mars2D 的 latlngs；支持多边形多环（洞）结构。
+   * @param {any[]} positions Mars3D 点位数组
+   * @param {boolean} [allowRing] 是否允许二维（多环）坐标
+   * @returns {any[] | undefined} Mars2D 坐标数组
+   */
+  toLatLngs: (positions: any[] | any, allowRing?: boolean) => any[] | undefined;
+  /**
+   * 将数组形式的 dashArray 转为二维支持的字符串。
+   * @param {any[] | string} dashArray 虚线配置
+   * @returns {string | undefined} 二维虚线配置
+   */
+  toDashArray: (dashArray: any[] | string) => string | undefined;
+  /**
+   * 面/圆样式转换：Mars3D color/opacity -> Mars2D fillColor/fillOpacity。
+   * @param {any} style Mars3D 样式
+   * @returns {any} Mars2D 样式
+   */
+  convertAreaStyle: (style: any) => any;
+  /**
+   * 图片点样式转换：Mars3D billboard -> Mars2D marker。
+   * Mars3D 的 scale/pixelOffset 在二维无等价表达，这里不复制。
+   * @param {any} style Mars3D 样式
+   * @returns {any} Mars2D 样式
+   */
+  convertMarkerStyle: (style: any) => any;
+  /**
+   * 像素圆点样式转换。
+   * @param {any} style Mars3D 样式
+   * @returns {any} Mars2D 样式
+   */
+  convertPointStyle: (style: any) => any;
+  /**
+   * 文本点样式转换：Mars3D label -> Mars2D label。
+   * 三维的描边（outline）对应二维的边框（border）。
+   * @param {any} style Mars3D 样式
+   * @returns {any} Mars2D 样式
+   */
+  convertLabelStyle: (style: any) => any;
+  /**
+   * 线样式转换：Mars3D polyline -> Mars2D polyline。
+   * @param {any} style Mars3D 样式
+   * @returns {any} Mars2D 样式
+   */
+  convertPolylineStyle: (style: any) => any;
+  /**
+   * 圆样式转换：在面样式基础上复制半径与扇形角度。
+   * @param {any} style Mars3D 样式
+   * @returns {any} Mars2D 样式
+   */
+  convertCircleStyle: (style: any) => any;
+  /**
+   * 椭圆样式转换。
+   * @param {any} style Mars3D 样式
+   * @returns {any} Mars2D 样式
+   */
+  convertEllipseStyle: (style: any) => any;
+  /**
+   * 按 Mars2D 图形类型转换样式。
+   * @param {string} type Mars2D 图形类型
+   * @param {any} style Mars3D 样式
+   * @returns {any} Mars2D 样式
+   */
+  convertGraphicStyle: (type: string, style: any) => any;
+  /**
+   * 拷贝图形对象的通用字段。
+   * @param {any} item Mars3D 图形 JSON
+   * @param {any} options Mars2D 图形配置
+   * @returns {void} 无
+   */
+  copyGraphicBase: (item: any, options: any) => void;
+  /**
+   * 根据坐标形态推断二维基础图形类型。
+   * @param {any} item Mars3D 图形 JSON
+   * @returns {string | undefined} 二维图形类型
+   */
+  inferGraphicType: (item: any) => string | undefined;
+  /**
+   * 将单个 Mars3D 图形参数转为 Mars2D 图形构造参数。
+   * 坐标或必要字段缺失时返回 null（调用方跳过并告警）。
+   * @param {any} item Mars3D 图形 JSON
+   * @param {Set<string>} downgradedTypes 已降级的 Mars3D 类型集合（用于汇总告警）
+   * @returns {any | any[] | null} Mars2D 图形配置；组图形返回数组
+   */
+  convertGraphicItem: (item: any, downgradedTypes: Set<string>) => any | any[] | null;
+  /**
+   * 从图层 JSON / 数组 / 单个图形中提取待转换的数据项数组。
+   * @param {any | any[]} source 已解析的输入
+   * @returns {any[] | undefined} 数据项数组；非图形数据时返回 undefined
+   */
+  getGraphicItems: (source: any | any[]) => any[] | undefined;
+  /**
+   * 将 Mars3D 矢量图层 JSON 转为 Mars2D 图形配置数组。
+   * 输入可以是图层 JSON、数据项数组、单个数据项或 JSON 字符串。
+   * 已经是 Mars2D 参数的数据项会原样保留。
+   * GraphicLayer#loadJSON 不会自动调用本方法，需显式转换后再加载。
+   * @param {any | any[] | string} json Mars3D 矢量图层 JSON（GraphicLayer#toJSON 结果）、数据项数组或单个数据项
+   * @returns {any[]} Mars2D 图形配置数组
+   */
+  convertGraphicLayer: (json: any | any[] | string) => any[];
+  /**
+   * 创建 Mars2D 图层配置的公共字段。
+   * @param {any} source Mars3D 图层 JSON
+   * @param {string} type Mars2D 图层类型
+   * @returns {any} 图层配置
+   */
+  createLayerBase: (source: any, type: string) => any;
+  /**
+   * 把三维的层级字段映射为二维 minZoom/maxZoom。
+   * @param {any} source Mars3D 图层 JSON
+   * @param {any} result Mars2D 图层配置
+   * @returns {void} 无
+   */
+  applyZoomOptions: (source: any, result: any) => void;
+  /**
+   * WMS 参数转换：三维把 format/transparent 等放在 parameters 中，二维需要平铺到顶层。
+   * @param {any} source Mars3D 图层 JSON
+   * @param {any} result Mars2D 图层配置
+   * @returns {boolean} 是否转换成功
+   */
+  convertWmsOptions: (source: any, result: any) => boolean;
+  /**
+   * WMTS 参数转换：兼容 tileMatrixSet / tileMatrixSetID / tileMatrixBefore 等命名差异。
+   * @param {any} source Mars3D 图层 JSON
+   * @param {any} result Mars2D 图层配置
+   * @returns {boolean} 是否转换成功
+   */
+  convertWmtsOptions: (source: any, result: any) => boolean;
+  /**
+   * 瓦片类图层转换。
+   * @param {any} source Mars3D 图层 JSON
+   * @param {string} type Mars2D 图层类型
+   * @returns {any | null} Mars2D 图层配置
+   */
+  convertTileLayer: (source: any, type: string) => any | null;
+  /**
+   * 图形图层转换。
+   * @param {any} source Mars3D 图层 JSON
+   * @returns {any} Mars2D 图层配置
+   */
+  convertGraphicLayerConfig: (source: any) => any;
+  /**
+   * 三维 ModelLayer 转换：模型图层转为二维矢量图层，模型图形按 point 承载。
+   * 同时兼容两种 JSON：data 中的 model/modelP 图形，以及图层级 position/style 的单模型。
+   * @param {any} source Mars3D 图层 JSON
+   * @returns {any} Mars2D 图形图层配置
+   */
+  convertModelLayer: (source: any) => any;
+  /**
+   * GeoJSON 图层转换。
+   * @param {any} source Mars3D 图层 JSON
+   * @returns {any} Mars2D 图层配置
+   */
+  convertGeoJsonLayer: (source: any) => any;
+  /**
+   * 图层组转换：递归转换子图层，全部不支持时返回 null。
+   * @param {any} source Mars3D 图层 JSON
+   * @returns {any | null} Mars2D 图层配置
+   */
+  convertGroupLayer: (source: any) => any | null;
+  /**
+   * 将 Mars3D 单个图层 JSON 转为 Mars2D 图层配置对象。
+   * 不支持的图层类型返回 null；返回值可直接交给 mars2d.LayerUtil.create() 或 Map 配置使用。
+   * graphic 类型返回的 data 不会由图层自动加载，调用方需在创建图层后显式 loadJSON。
+   * @param {any | string} json Mars3D 图层 JSON（各图层 #toJSON 结果）或 JSON 字符串
+   * @returns {any | null} Mars2D 图层配置对象；不支持时返回 null
+   */
+  convertLayer: (json: any | string) => any | null;
+  /**
+   * 把外部图层的 show 默认值应用到转换结果。
+   * @param {any} layer 图层配置
+   * @param {boolean} show 默认 show
+   * @returns {void} 无
+   */
+  applyDefaultShow: (layer: any, show: boolean) => void;
+  /**
+   * 转换地图中的图层数组；skippedTypes 用于汇总告警。
+   * @param {any[]} list 图层 JSON 数组
+   * @param {boolean | undefined} defaultShow 缺省 show；undefined 时保持原样
+   * @returns {any[]} 转换后的图层配置
+   */
+  convertLayerList: (list: any[], defaultShow: boolean | undefined) => any[];
+  /**
+   * 从三维地图的 scene.center 或二维地图的 center 中提取 [纬度, 经度]。
+   * @param {any} source 地图 JSON
+   * @returns {any[] | undefined} 二维中心点
+   */
+  toMapCenter: (source: any) => any[] | undefined;
+  /**
+   * 转换地图控件配置；只保留二维 Map 支持的控件，三维专有控件丢弃。
+   * @param {any} control 三维地图控件配置
+   * @returns {any | undefined} 二维控件配置
+   */
+  convertControl: (control: any) => any | undefined;
+  /**
+   * 确保至少有一个底图可见；全部未指定 show 时选中第一个可用的底图。
+   * @param {any[]} basemaps 底图配置数组
+   * @returns {void} 无
+   */
+  ensureBasemapVisible: (basemaps: any[]) => void;
+  /**
+   * 将 Mars3D 地图 JSON 转为 Mars2D 地图配置对象。
+   * 输出包含 center、basemaps、operationallayers、control；center 取三维 scene.center（相机位置）的经纬度，
+   * 需要严格地面中心时由调用方覆盖；三维的 effect/thing 等字段不参与转换。
+   * operationallayers 中的 graphic 图层带 data 时，Map 创建后需调用方显式 loadJSON。
+   * 底图选择不由地图 JSON 表达：没有任何底图 show=true 时默认选中第一个可用底图，调用方仍可通过 map.basemap 切换。
+   * @param {any | string} json Mars3D Map#toJSON 结果或 JSON 字符串
+   * @returns {any | null} Mars2D 地图配置对象
+   */
+  convertMap: (json: any | string) => any | null;
 } | any
 declare const DrawUtil: {
   DrawClass: any;
@@ -13730,7 +14043,7 @@ target.on("change", newFun)  // 解绑用 target.off("change", newFun)
 export {
   name, update, version, website, proj4, esri,
   BaseClass, BaseThing, SmallTooltip, MarsArray, Token, CRS, ChinaCRS, EventType, GraphicType, LayerType, HorizontalOrigin, VerticalOrigin, MapSwichType, State,
-  Util, Log, GraphicUtil, LayerUtil, PointUtil, PointTrans, PolyUtil, DrawUtil, MeasureUtil,
+  Util, Log, GraphicUtil, LayerUtil, Convert3DUtil, PointUtil, PointTrans, PolyUtil, DrawUtil, MeasureUtil,
   BaseStyleConver, MarkerStyleConver, DivGraphicStyleConver, LabelStyleConver, PointStyleConver, CircleStyleConver, PolylineStyleConver, PolygonStyleConver, RectangleStyleConver,
   control, graphic, layer, thing, query, QueryServiceType, QueryRouteType,
   Map,

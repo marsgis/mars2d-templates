@@ -1,4 +1,6 @@
-root = true #表示是最顶层的配置文件，发现设为true时，才会停止查找.editorconfig文件
+# 编辑器级约定：新建文件、保存时的缩进/换行/空白。
+# JS/TS/Vue 的实际排版以 .prettierrc 为唯一标准（printWidth 与 max_line_length 保持一致）。
+root = true
 
 # 匹配全部文件
 [*]
@@ -14,6 +16,7 @@ charset = utf-8
 trim_trailing_whitespace = true
 # 在文件结尾插入新行
 insert_final_newline = true
+# 行宽提示：部分编辑器插件支持，Prettier 以 .prettierrc 的 printWidth 为准
 max_line_length = 150
 
 [*.md]

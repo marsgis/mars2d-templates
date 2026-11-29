@@ -125,8 +125,8 @@ npm run serve
 
 #### 编译构建
 ```
-npm run build //编译后生成在dist目录，拷贝出去发布即可
-npm run serve:dist  //测试dist运行状态
+npm run build       # 编译到 dist 目录，拷贝出去发布即可
+npm run serve:dist  # 本地静态服务预览 dist
 ```
 
 

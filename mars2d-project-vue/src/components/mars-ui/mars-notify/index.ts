@@ -18,7 +18,7 @@ export const $notify = (message: any, description: any, options: any = {}, type:
         right: 10,
         bottom: 40,
         duration: 10,
-        ...options
+        ...options,
       })
       const func = notification[type] as (a: any) => any
       func({
@@ -28,7 +28,7 @@ export const $notify = (message: any, description: any, options: any = {}, type:
         class: "mars-notify-message",
         onClose() {
           resolve(true)
-        }
+        },
       })
     })
   } else {

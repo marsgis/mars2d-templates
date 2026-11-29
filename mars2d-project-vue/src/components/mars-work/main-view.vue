@@ -2,7 +2,7 @@
   <ConfigProvider :locale="locale">
     <div class="mars-main-view" id="mars-main-view">
       <div id="centerDiv" class="centerDiv-container">
-        <mars2d-map :url="configUrl" :options="mapOptions" @onload="marsOnload"  />
+        <mars2d-map :url="configUrl" :options="mapOptions" @onload="marsOnload" />
       </div>
       <template v-if="loaded">
         <template v-for="comp in widgets" :key="comp.key">
@@ -40,10 +40,9 @@ const props = withDefaults(
     mapOptions?: any
   }>(),
   {
-    mapOptions: () => ({})
+    mapOptions: () => ({}),
   }
 )
-
 
 let mapInstance: any = null
 provide("getMapInstance", () => {

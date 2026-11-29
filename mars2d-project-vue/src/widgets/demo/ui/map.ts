@@ -2,8 +2,6 @@ import * as mars2d from "mars2d"
 
 let map: mars2d.Map // 地图对象
 
-
-
 // 事件对象，用于抛出事件给vue
 export const eventTarget = new mars2d.BaseClass()
 
@@ -15,8 +13,6 @@ export const eventTarget = new mars2d.BaseClass()
  */
 export function onMounted(mapInstance: mars2d.Map): void {
   map = mapInstance // 记录首次创建的map
-
-
 }
 
 /**
@@ -40,28 +36,28 @@ export function drawExtent(): void {
       color: "rgba(255,255,0,0.2)",
       outline: true,
       outlineWidth: 2,
-      outlineColor: "rgba(255,255,0,1)"
+      outlineColor: "rgba(255,255,0,1)",
     },
     success: function (graphic: mars2d.graphic.Rectangle) {
       const rectangle = graphic.outlineLatlngs
       eventTarget.fire("drawExtent", { extent: JSON.stringify(rectangle) }) // 抛出事件，可以vue中去监听事件
-    }
+    },
   })
 }
 
 // 是否运行地图鼠标交互
 export function enableMapMouseController(value: boolean) {
-//
+  //
 }
 
 // 调整亮度 （演示滑动条）
 export function updateBrightness(val: number) {
-//
+  //
 }
 
 // 调整对比度 （演示滑动条）
 export function updateContrast(val: number) {
-//
+  //
 }
 
 // 创建图层

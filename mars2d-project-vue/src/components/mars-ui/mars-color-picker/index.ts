@@ -16,12 +16,12 @@ const MarsColorPicker = defineComponent({
   props: {
     value: {
       type: String,
-      default: "rgba(255,255,255,1)"
+      default: "rgba(255,255,255,1)",
     },
     hiddenAlpha: {
       type: Boolean,
-      default: false
-    }
+      default: false,
+    },
   },
   emits: ["update:value", "change"],
   setup(props, context) {
@@ -48,44 +48,47 @@ const MarsColorPicker = defineComponent({
         MarsButton,
         { size: "small", onClick: choose },
         {
-          default: () => "确定"
+          default: () => "确定",
         }
       ),
       h(
         MarsButton,
         { size: "small", class: "ml5", style: { backgroundColor: "var(--mars-disable-color)" }, onClick: cancel },
         {
-          default: () => "取消"
+          default: () => "取消",
         }
-      )
+      ),
     ]
 
     const content = [
       h(ColorPicker, { suckerHide: true, color: pointColor, onChangeColor: changeColor } as any /* TODO 强制给any类型 */),
-      h("div", { class: "mars-color-btns" }, Buttons)
+      h("div", { class: "mars-color-btns" }, Buttons),
     ]
 
-    return () => h("div", { class: "mars-color-view" }, [h(
-      Popover,
-      {
-        trigger: "click",
-        placement: "right",
-        overlayClassName: props.hiddenAlpha ? "overlay-className" : "", // 打开的面板样式,隐藏透明度面板
-        // overlayClassName: "overlayClassName", // 打开的面板样式,隐藏透明度面板
-        open: visible.value,
-        "onUpdate:open": (v: boolean) => {
-          visible.value = v
-        },
-        color: "var(--mars-control-bg)"
-      },
-      {
-        default: () => h("div", { class: "mars-color-picker", style: { backgroundColor: props.value } }),
-        content: () => h("div", null, content)
-      }
-    ),
-    h("div", { class: "mars-color-bg" }),
-    h("label", { class: "mars-color-label", innerText: props.value })])
-  }
+    return () =>
+      h("div", { class: "mars-color-view" }, [
+        h(
+          Popover,
+          {
+            trigger: "click",
+            placement: "right",
+            overlayClassName: props.hiddenAlpha ? "overlay-className" : "", // 打开的面板样式,隐藏透明度面板
+            // overlayClassName: "overlayClassName", // 打开的面板样式,隐藏透明度面板
+            open: visible.value,
+            "onUpdate:open": (v: boolean) => {
+              visible.value = v
+            },
+            color: "var(--mars-control-bg)",
+          },
+          {
+            default: () => h("div", { class: "mars-color-picker", style: { backgroundColor: props.value } }),
+            content: () => h("div", null, content),
+          }
+        ),
+        h("div", { class: "mars-color-bg" }),
+        h("label", { class: "mars-color-label", innerText: props.value }),
+      ])
+  },
 })
 
 export function install(app: App): App {

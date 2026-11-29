@@ -20,7 +20,7 @@ const props = withDefaults(
   {
     mapKey: "default",
     url: undefined,
-    options: undefined
+    options: undefined,
   }
 )
 

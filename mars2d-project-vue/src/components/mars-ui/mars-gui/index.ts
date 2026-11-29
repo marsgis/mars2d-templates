@@ -8,7 +8,7 @@ export const components = {
   select: "mars-select",
   textarea: "mars-textarea",
   input: "mars-input",
-  inputGroup: "mars-input-group"
+  inputGroup: "mars-input-group",
 }
 
 export interface GuiItem {

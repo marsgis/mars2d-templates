@@ -7,13 +7,13 @@ export default defineConfig({
   plugins: [vue()],
   resolve: {
     alias: {
-      "@mars": path.resolve(process.cwd(), "src")
+      "@mars": path.resolve(process.cwd(), "src"),
     },
-    extensions: [".js", ".ts", ".jsx", ".tsx", ".json", ".vue"]
+    extensions: [".js", ".ts", ".jsx", ".tsx", ".json", ".vue"],
   },
   test: {
     environment: "happy-dom",
     include: ["tests/unit/**/*.spec.ts"],
-    clearMocks: true
-  }
+    clearMocks: true,
+  },
 })

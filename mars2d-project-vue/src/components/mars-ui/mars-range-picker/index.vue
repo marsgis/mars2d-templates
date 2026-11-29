@@ -18,9 +18,9 @@ export default defineComponent({
     return {
       attrs,
       dayjs,
-      locale
+      locale,
     }
-  }
+  },
 })
 </script>
 <style lang="less" scoped>

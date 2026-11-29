@@ -109,7 +109,7 @@ npm i --registry=https://registry.npmmirror.com
 npm run serve
 ```
 
-启动后访问 <http://localhost:2002/>（`npm run serve` 会先清理 Vite 缓存再启动，`npm run dev` 与其效果相同）。
+启动后访问 <http://localhost:2002/>（`npm run serve` 会先清理 Vite 缓存再启动；`npm run dev` 不清理缓存，其余相同）。
 
 #### 编译构建
 

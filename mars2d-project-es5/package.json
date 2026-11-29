@@ -31,7 +31,7 @@
     "gulp-plumber": "^1.2.1",
     "gulp-uglify": "^3.0.2",
     "http-server": "^14.1.1",
-    "iconv-lite": "^0.7.0",
+    "iconv-lite": "^0.7.3",
     "javascript-obfuscator": "^5.11.0",
     "plugin-error": "^2.0.1",
     "prettier": "^3.10.1",
@@ -41,10 +41,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/marsgis/mars2d-es5-project.git"
+    "url": "https://github.com/marsgis/mars2d-templates.git"
   },
   "bugs": {
-    "url": "https://github.com/marsgis/mars2d-es5-project/issues",
+    "url": "https://github.com/marsgis/mars2d-templates/issues",
     "email": "wh@marsgis.cn"
   },
   "keywords": [

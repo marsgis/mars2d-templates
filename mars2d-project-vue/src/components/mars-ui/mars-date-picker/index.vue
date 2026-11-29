@@ -20,9 +20,9 @@ export default defineComponent({
       attrs,
       slots,
       dayjs,
-      locale
+      locale,
     }
-  }
+  },
 })
 </script>
 <style lang="less" scoped>
@@ -72,7 +72,7 @@ export default defineComponent({
       .ant-picker-cell-inner {
         // background-color: var(--mars-primary-color) !important; 基础项目中日期选中的是透明的
         background-color: transparent !important;
-        color:#fff
+        color: #fff;
       }
     }
   }

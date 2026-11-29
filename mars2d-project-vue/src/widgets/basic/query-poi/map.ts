@@ -18,13 +18,13 @@ export function onMounted(mapInstance: mars2d.Map): void {
   map = mapInstance // 记录map
 
   queryPoi = new mars2d.query.QueryPOI({
-    service: mars2d.QueryServiceType.GAODE
+    service: mars2d.QueryServiceType.GAODE,
   })
 
   graphicLayer = new mars2d.layer.GraphicLayer({
     name: "PIO查询",
     pid: 99, // 图层管理 中使用，父节点id,
-    show: true
+    show: true,
   })
   map.addLayer(graphicLayer)
 
@@ -52,7 +52,6 @@ export function onMounted(mapInstance: mars2d.Map): void {
     return inHtml
   })
   map.on(mars2d.EventType.moveend, cameraChanged)
-
 }
 
 // moveend 会随拖拽/缩放持续触发，逆地理编码按 400ms 防抖合并，避免每次移动都发一次请求
@@ -70,7 +69,7 @@ function cameraChanged() {
       location: map.getCenter(),
       success: (result: any) => {
         address = result
-      }
+      },
     })
   }, 400)
 }
@@ -102,7 +101,7 @@ export function queryData(val: string): Promise<any> {
       // 请求失败时也要 resolve，否则调用方 await 会一直挂起
       error: () => {
         resolve({ list: [] })
-      }
+      },
     })
   })
 }
@@ -119,7 +118,7 @@ export function querySiteList(text: string, page: number): Promise<any> {
       },
       error: () => {
         resolve(null)
-      }
+      },
     })
   })
 }
@@ -149,7 +148,7 @@ export function showPOIArr(arr: any): void {
         width: 32,
         height: 44,
         horizontalOrigin: mars2d.HorizontalOrigin.CENTER,
-        verticalOrigin: mars2d.VerticalOrigin.BOTTOM
+        verticalOrigin: mars2d.VerticalOrigin.BOTTOM,
         // label: {
         //   text: item.name,
         //   font_size: 20,
@@ -159,7 +158,7 @@ export function showPOIArr(arr: any): void {
         //   pixelOffsetY: -10, //偏移量
         // },
       },
-      attr: item
+      attr: item,
     })
     graphicLayer.addGraphic(graphic)
     item._graphic = graphic
@@ -197,8 +196,8 @@ export function centerAtLonLat(text: string): void {
       width: 32,
       height: 44,
       horizontalOrigin: mars2d.HorizontalOrigin.CENTER,
-      verticalOrigin: mars2d.VerticalOrigin.BOTTOM
-    }
+      verticalOrigin: mars2d.VerticalOrigin.BOTTOM,
+    },
   })
   graphicLayer.addGraphic(graphic)
 
@@ -218,6 +217,6 @@ export function flyToGraphic(graphic: any, option: any): void {
 }
 
 export function clearLayers(): void {
-    graphicLayer.closePopup()
-    graphicLayer.clear()
+  graphicLayer.closePopup()
+  graphicLayer.clear()
 }

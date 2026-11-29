@@ -26,12 +26,12 @@ export function drawExtent(): Promise<any> {
         color: "rgba(255,255,0,0.2)",
         outline: true,
         outlineWidth: 2,
-        outlineColor: "rgba(255,255,0,1)"
+        outlineColor: "rgba(255,255,0,1)",
       },
       success: function (graphic: mars2d.graphic.Rectangle) {
         const rectangle = graphic.outlineLatlngs
         resolve({ extent: JSON.stringify(rectangle) })
-      }
+      },
     })
   })
 }

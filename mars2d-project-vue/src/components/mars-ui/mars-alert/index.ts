@@ -26,7 +26,7 @@ export const $alert = (content: any, title = "提示", type: keyof typeof Modal 
         },
         onCancel() {
           reject(new Error("用户取消"))
-        }
+        },
       })
     })
   } else {

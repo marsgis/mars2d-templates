@@ -136,7 +136,7 @@ const props = withDefaults(defineProps<Props>(), {
   maxWidth: window.innerWidth,
   maxHeight: window.innerHeight,
   zIndex: 900,
-  barPosition: "left"
+  barPosition: "left",
 })
 
 const emits = defineEmits(["update:visible", "resize", "move", "closed"])
@@ -241,7 +241,7 @@ defineExpose({
   },
   toggle() {
     toogleFold(!isFold.value)
-  }
+  },
 })
 
 function toogleFold(status) {
@@ -262,7 +262,7 @@ function initThumbnail() {
   thumbnailRef.value.style.left = autoUnit(thOp.right) ? null : autoUnit(thOp.left) // 为了解决在折叠状态下的位置问题
   thumbnailRef.value.style.bottom = autoUnit(thOp.bottom)
   thumbnailRef.value.style.top = autoUnit(thOp.top)
-  thumbnailRef.value.style.width = autoUnit(thOp.width) ?? autoUnit(30)// 为了解决在折叠状态下的弹出框长度问题
+  thumbnailRef.value.style.width = autoUnit(thOp.width) ?? autoUnit(30) // 为了解决在折叠状态下的弹出框长度问题
   thumbnailRef.value.style.height = autoUnit(thOp.height) ?? autoUnit(30) // 为了解决在折叠状态下的弹出框高度问题
 
   observeDialog = false
@@ -464,7 +464,7 @@ onMounted(() => {
   domObserver.observe(dialogRef.value, {
     attributes: true,
     childList: true,
-    subtree: true
+    subtree: true,
   })
 })
 onUnmounted(() => {
@@ -619,7 +619,7 @@ function removeEvent(el: any, event: any, handler: (e: any) => void) {
 </script>
 <script lang="ts">
 export default {
-  name: "mars-dialog"
+  name: "mars-dialog",
 }
 </script>
 

@@ -84,15 +84,13 @@ const data: ToolbarItem[] = [
     name: "工具",
     img: "img/icon/tool.png",
     activeImg: "img/icon/tool-active.png",
-    children: [
-      { name: "坐标定位", icon: "local", widget: "location-point" }
-    ]
-  }
+    children: [{ name: "坐标定位", icon: "local", widget: "location-point" }],
+  },
 ]
 
 const activeTools = ref<any[]>([])
 
-const isIncludesMenu = (menu: any, index: number) => {
+const isIncludesMenu = (menu: any, index: string | number) => {
   if (menu.filter((child) => activeTools.value.includes(child.widget) || activeTools.value.includes(index))?.length) {
     return true
   }
@@ -129,7 +127,7 @@ const showWidget = (widget: string) => {
   activate(widget)
 }
 
-const clickMenu = ({ key }: any, index: number) => {
+const clickMenu = ({ key }: any, index: string | number) => {
   // 功能菜单弹窗出现，工具栏高亮,如不需要注释
   leaveWidget(index)
   enterWidget(key)

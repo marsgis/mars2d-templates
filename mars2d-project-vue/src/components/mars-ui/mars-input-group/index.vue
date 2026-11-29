@@ -27,7 +27,7 @@ function itemChange(v, i) {
 </script>
 <script lang="ts">
 export default {
-  name: "mars-input-group"
+  name: "mars-input-group",
 }
 </script>
 <style lang="less" scoped></style>

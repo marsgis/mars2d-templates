@@ -7,8 +7,14 @@
       </div>
     </template>
 
-    <mars-tree class="layer-tree" checkable :tree-data="treeData" v-model:expandedKeys="expandedKeys"
-      v-model:checkedKeys="checkedKeys" @check="checkedChange">
+    <mars-tree
+      class="layer-tree"
+      checkable
+      :tree-data="treeData"
+      v-model:expandedKeys="expandedKeys"
+      v-model:checkedKeys="checkedKeys"
+      @check="checkedChange"
+    >
       <template #title="node">
         <mars-dropdown-menu :trigger="['contextmenu']">
           <span @dblclick="flyTo(node)">{{ node.title }}</span>
@@ -118,7 +124,7 @@ const checkedChange = (keys: string[], e: any) => {
           disable(lastWidget)
         }
         activate({
-          name: layer.options.onWidget
+          name: layer.options.onWidget,
         })
         lastWidget = layer.options.onWidget
       } else {
@@ -167,12 +173,18 @@ function renderChildNode(keys: string[], children: any[]) {
 }
 
 function isUnderBaseMap(layer: any): boolean {
-  if (!layer || layer.name === "地图底图") { return false }
+  if (!layer || layer.name === "地图底图") {
+    return false
+  }
   let parentId = layer.pid
   while (parentId != null && parentId !== -1) {
     const parentLayer = layersObj[parentId]
-    if (parentLayer && parentLayer.name === "地图底图") { return true }
-    if (!parentLayer) { break }
+    if (parentLayer && parentLayer.name === "地图底图") {
+      return true
+    }
+    if (!parentLayer) {
+      break
+    }
     parentId = parentLayer.pid
   }
   return false
@@ -235,8 +247,6 @@ function flyTo(item: any) {
   }
 }
 
-
-
 function initTree() {
   const layers = mapWork.getLayers()
   for (let i = layers.length - 1; i >= 0; i--) {
@@ -266,7 +276,7 @@ function initTree() {
         pId: layer.pid,
         hasZIndex: layer.hasZIndex,
         hasOpacity: layer.hasOpacity,
-        opacity: 100 * (layer.opacity || 0)
+        opacity: 100 * (layer.opacity || 0),
       })
       if (layer.hasOpacity) {
         opacityObj[layer.id] = 100 * (layer.opacity ?? 1)
@@ -321,7 +331,7 @@ function findChild(parent: any, list: any[]) {
         hasZIndex: item.hasZIndex,
         hasOpacity: item.hasOpacity,
         opacity: 100 * (item.opacity ?? 1),
-        parent
+        parent,
       }
 
       if (item.hasOpacity) {
@@ -344,7 +354,6 @@ function findChild(parent: any, list: any[]) {
     })
 }
 </script>
-
 
 <style lang="less">
 .manage-layer_pannel {

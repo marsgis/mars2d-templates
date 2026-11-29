@@ -10,15 +10,15 @@ export default defineComponent({
   // inheritAttrs: false,
   props: {
     icon: {
-      type: String
+      type: String,
     },
     color: {
-      type: String
+      type: String,
     },
     width: {
       type: [String, Number],
-      default: "14"
-    }
+      default: "14",
+    },
   },
   setup(props) {
     const attrs = useAttrs()
@@ -39,15 +39,15 @@ export default defineComponent({
         theme: "outline",
         fill: props.color,
         size: props.width,
-        ...attrs
+        ...attrs,
       })
     })
 
     return {
       attrs,
-      svgComponent
+      svgComponent,
     }
-  }
+  },
 })
 </script>
 <style lang="less" scoped>

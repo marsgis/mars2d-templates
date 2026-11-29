@@ -12,7 +12,7 @@ const props = withDefaults(
   }>(),
   {
     value: undefined,
-    checked: undefined
+    checked: undefined,
   }
 )
 
@@ -35,7 +35,7 @@ const valueChange = (value: boolean) => {
 </script>
 <script lang="ts">
 export default {
-  name: "mars-switch"
+  name: "mars-switch",
 }
 </script>
 <style lang="less" scoped>

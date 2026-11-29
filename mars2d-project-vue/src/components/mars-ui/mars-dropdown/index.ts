@@ -14,7 +14,7 @@ const MarsDropdown = defineComponent({
   inheritAttrs: false,
   setup(props, context) {
     return () => h(Dropdown, { ...context.attrs, ...props, overlayClassName: "mars-dropdown-menu" }, context.slots)
-  }
+  },
 })
 
 export function install(app: App): App {

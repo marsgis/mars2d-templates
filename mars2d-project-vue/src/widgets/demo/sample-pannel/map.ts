@@ -1,11 +1,9 @@
 import * as mars2d from "mars2d"
 
-
 let map: mars2d.Map // 地图对象
 
 // 事件对象，用于抛出事件给vue
 export const eventTarget = new mars2d.BaseClass()
-
 
 // 初始化当前业务
 export function onMounted(mapInstance: mars2d.Map): void {
@@ -29,11 +27,11 @@ export function drawExtent(): void {
       color: "rgba(255,255,0,0.2)",
       outline: true,
       outlineWidth: 2,
-      outlineColor: "rgba(255,255,0,1)"
+      outlineColor: "rgba(255,255,0,1)",
     },
     success: function (graphic: mars2d.graphic.Rectangle) {
       const rectangle = graphic.outlineLatlngs
       eventTarget.fire("drawExtent", { extent: JSON.stringify(rectangle) }) // 抛出事件，可以vue中去监听事件
-    }
+    },
   })
 }
