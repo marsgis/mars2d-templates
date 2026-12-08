@@ -99,7 +99,6 @@ export default defineConfigWithVueTs(
       "public/lib/**",
       "docs/**",
       "bin/**",
-      ".husky/**",
       ".vscode/**",
       ".idea/**",
       ".local/**",

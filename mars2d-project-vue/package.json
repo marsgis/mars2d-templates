@@ -15,7 +15,6 @@
     "eslint": "eslint ./src/**/*.{js,jsx,vue,ts,tsx} --report-unused-disable-directives --fix",
     "test:unit": "vitest run tests/unit",
     "type-check": "vue-tsc --noEmit --skipLibCheck",
-    "prepare": "husky",
     "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,vue}\" \"tests/**/*.{js,ts}\" \"*.{js,mjs,ts,mts}\"",
     "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,vue}\" \"tests/**/*.{js,ts}\" \"*.{js,mjs,ts,mts}\""
   },
@@ -62,7 +61,6 @@
     "globals": "^17.13.0",
     "happy-dom": "21.0.4",
     "http-server": "^14.1.1",
-    "husky": "^9.1.7",
     "less": "^4.9.1",
     "neostandard": "^0.14.1",
     "prettier": "3.10.1",

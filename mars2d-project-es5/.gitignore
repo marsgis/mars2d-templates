@@ -21,8 +21,6 @@ yarn-error.log*
 node_modules
 package-lock.json
 yarn.lock
-mars*d-*src.*
-lib/CesiumUnminified/
 
 # ---------- 构建与缓存产物 ----------
 /dist
