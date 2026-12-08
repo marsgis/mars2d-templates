@@ -167,21 +167,21 @@ export const mapOptions = {
       type: "group",
     },
     {
-      pid: 4030,
-      name: "规划图",
-      type: "pbf",
-      url: "http://server.mars2d.cn/geoserver/gwc/service/tms/1.0.0/mars%3Ahfgh3857@EPSG%3A3857@pbf/{z}/{x}/{-y}.pbf",
-      interactive: true,
-      style: {
-        color: "rgba(110, 110, 110, 255)",
-        opacity: 1,
-        weight: 1,
-        fill: true,
-        fillColor: "rgba(205, 233, 247, 255)",
-        fillOpacity: 1,
+      "pid": 4030,
+      "name": "规划图",
+      "type": "pbf",
+      "url": "https://server.mars3d.cn/mars3d-server/mvt/hefei/guihua/{z}/{x}/{y}.pbf?key=mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd",
+      "interactive": true,
+      "style": {
+        "color": "rgba(110, 110, 110, 255)",
+        "opacity": 1,
+        "weight": 1,
+        "fill": true,
+        "fillColor": "rgba(205, 233, 247, 255)",
+        "fillOpacity": 1
       },
-      zIndex: 999,
-      popup: "{用地名称}",
+      "zIndex": 999,
+      "popup": "{用地名称}"
     },
 
     {
@@ -191,45 +191,48 @@ export const mapOptions = {
       type: "group",
     },
     {
-      pid: 4020,
-      name: "教育设施点",
-      type: "wms",
-      url: "http://server.mars2d.cn/geoserver/mars/wms",
-      layers: "mars:hfjy",
-      transparent: true,
-      format: "image/png",
-      compare: {
-        url: "http://server.mars2d.cn/geoserver/mars/wms",
-        layers: "mars:hfdl",
-      },
+      "pid": 4020,
+      "name": "教育设施点",
+      "type": "wms",
+      "url": "https://server.mars3d.cn/mars3d-server/wms/hefei/xiangmu?key=mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd",
+      "layers": "xiangmu",
+      "cql_filter": "\"设施类型\" IN ('小学','初中','高中','九年制','十二年制','完中','国际学校','特教','素质教育')",
+      "transparent": true,
+      "format": "image/png",
+      "compare": {
+        "url": "https://server.mars3d.cn/mars3d-server/wms/hefei/guidao?key=mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd",
+        "layers": "guidao",
+        "cql_filter": "INCLUDE"
+      }
     },
 
     {
-      pid: 4020,
-      name: "道路线",
-      type: "wms",
-      url: "http://server.mars2d.cn/geoserver/mars/wms",
-      layers: "mars:hfdl",
-      transparent: true,
-      format: "image/png",
+      "pid": 4020,
+      "name": "轨道交通线",
+      "type": "wms",
+      "url": "https://server.mars3d.cn/mars3d-server/wms/hefei/guidao?key=mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd",
+      "layers": "guidao",
+      "transparent": true,
+      "format": "image/png"
     },
     {
-      pid: 4020,
-      name: "建筑物面",
-      type: "wms",
-      url: "http://server.mars2d.cn/geoserver/mars/wms",
-      layers: "mars:hfjzw",
-      transparent: true,
-      format: "image/png",
+      "pid": 4020,
+      "name": "建筑物面",
+      "type": "wms",
+      "url": "https://server.mars3d.cn/mars3d-server/wms/hefei/jianzhuwu?key=mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd",
+      "layers": "jianzhuwu",
+      "transparent": true,
+      "format": "image/png"
     },
     {
-      pid: 4020,
-      name: "规划面",
-      type: "wms",
-      url: "http://server.mars2d.cn/geoserver/mars/wms",
-      layers: "mars:hfgh",
-      transparent: true,
-      format: "image/png",
+      "id": 1987,
+      "pid": 4020,
+      "name": "规划面",
+      "type": "wms",
+      "url": "https://server.mars3d.cn/mars3d-server/wms/hefei/guihua?key=mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd",
+      "layers": "guihua",
+      "transparent": true,
+      "format": "image/png"
     },
     {
       id: 4010,
@@ -239,44 +242,54 @@ export const mapOptions = {
     },
 
     {
-      pid: 4010,
-      name: "规划图",
-      type: "arcgis_dynamic",
-      url: "http://server.mars2d.cn/arcgis/rest/services/mars/guihua/MapServer",
-      opacity: 0.7,
-      highlight: {
-        fill: true,
-        fillColor: "#000dfc",
-        fillOpacity: 0.3,
-        outline: true,
-        outlineWidth: 2,
-        outlineColor: "#254dc4",
-        outlineOpacity: 1,
+      "pid": 4010,
+      "name": "规划图",
+      "type": "arcgis_dynamic",
+      "url": "https://server.mars3d.cn/mars3d-server/arcgis/hefei/guihua/MapServer?key=mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd",
+      "f": "image",
+      "identifyGeometryFormat": "xy",
+      "opacity": 0.7,
+      "highlight": {
+        "fill": true,
+        "fillColor": "#000dfc",
+        "fillOpacity": 0.3,
+        "outline": true,
+        "outlineWidth": 2,
+        "outlineColor": "#254dc4",
+        "outlineOpacity": 1
       },
-      popup: "all",
+      "popup": "all"
     },
     {
-      pid: 4010,
-      name: "建筑物",
-      type: "arcgis_dynamic",
-      url: "http://server.mars2d.cn/arcgis/rest/services/mars/hefei/MapServer",
-      layers: [37],
-      highlight: {
-        fill: false,
-        outline: true,
-        outlineWidth: 2,
-        outlineColor: "#FF0000",
-        outlineOpacity: 1,
+      "pid": 4010,
+      "name": "建筑物",
+      "type": "arcgis_dynamic",
+      "url": "https://server.mars3d.cn/mars3d-server/arcgis/hefei/jianzhuwu/MapServer?key=mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd",
+      "f": "image",
+      "identifyGeometryFormat": "xy",
+      "layers": [
+        0
+      ],
+      "highlight": {
+        "fill": false,
+        "outline": true,
+        "outlineWidth": 2,
+        "outlineColor": "#FF0000",
+        "outlineOpacity": 1
       },
-      popup: "all",
+      "popup": "all"
     },
     {
-      pid: 4010,
-      name: "道路",
-      type: "arcgis_dynamic",
-      url: "http://server.mars2d.cn/arcgis/rest/services/mars/hefei/MapServer",
-      layers: [24],
-      popup: "{NAME}",
+      "pid": 4010,
+      "name": "轨道交通",
+      "type": "arcgis_dynamic",
+      "url": "https://server.mars3d.cn/mars3d-server/arcgis/hefei/guidao/MapServer?key=mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd",
+      "layers": [
+        0
+      ],
+      "popup": "{名称}<br>起终点：{起终点}",
+      "f": "image",
+      "identifyGeometryFormat": "xy"
     },
 
     {
@@ -291,62 +304,110 @@ export const mapOptions = {
       type: "group",
     },
     {
-      pid: 3030,
-      name: "全国省界",
-      type: "geojson",
-      url: "http://data.mars2d.cn/file/geojson/areas/100000_full.json",
-      symbol: {
-        type: "polyline",
-        styleOptions: {
-          width: 2,
-          color: "#ff0000",
-          dashArray: "5 10",
-        },
+      "pid": 3030,
+      "name": "全国省界",
+      "type": "geojson",
+      "url": "https://server.mars3d.cn/mars3d-server/file/vector/geojson/areas/100000_full.json",
+      "symbol": {
+        "type": "polyline",
+        "styleOptions": {
+          "width": 2,
+          "color": "#ff0000",
+          "dashArray": "5 10"
+        }
       },
-      popup: "all",
+      "popup": "all"
     },
 
     {
-      pid: 3030,
-      name: "用地规划",
-      type: "geojson",
-      url: "//data.mars2d.cn/file/geojson/guihua.json",
-      symbol: {
-        type: "polygon",
-        styleOptions: {
-          fillOpacity: 0.6,
-          fillColor: "#0000FF",
-          outline: false,
+      "pid": 3030,
+      "name": "用地规划",
+      "type": "geojson",
+      "url": "https://server.mars3d.cn/mars3d-server/file/vector/geojson/guihua.json",
+      "symbol": {
+        "type": "polygon",
+        "styleOptions": {
+          "fillOpacity": 0.6,
+          "fillColor": "#0000FF",
+          "outline": false
         },
-        styleField: "类型",
-        styleFieldOptions: {
-          一类居住用地: { fillColor: "#FFDF7F" },
-          二类居住用地: { fillColor: "#FFFF00" },
-          社区服务用地: { fillColor: "#FF6A38" },
-          幼托用地: { fillColor: "#FF6A38" },
-          商住混合用地: { fillColor: "#FF850A" },
-          行政办公用地: { fillColor: "#FF00FF" },
-          文化设施用地: { fillColor: "#FF00FF" },
-          小学用地: { fillColor: "#FF7FFF" },
-          初中用地: { fillColor: "#FF7FFF" },
-          体育场用地: { fillColor: "#00A57C" },
-          医院用地: { fillColor: "#A5527C" },
-          社会福利用地: { fillColor: "#FF7F9F" },
-          商业用地: { fillColor: "#FF0000" },
-          商务用地: { fillColor: "#7F0000" },
-          营业网点用地: { fillColor: "#FF7F7F" },
-          一类工业用地: { fillColor: "#A57C52" },
-          社会停车场用地: { fillColor: "#C0C0C0" },
-          通信用地: { fillColor: "#007CA5" },
-          排水用地: { fillColor: "#00BFFF" },
-          公园绿地: { fillColor: "#00FF00" },
-          防护绿地: { fillColor: "#007F00" },
-          河流水域: { fillColor: "#7FFFFF" },
-          配建停车场: { fillColor: "#ffffff" },
-          道路用地: { fillColor: "#ffffff" },
-        },
+        "styleField": "类型",
+        "styleFieldOptions": {
+          "一类居住用地": {
+            "fillColor": "#FFDF7F"
+          },
+          "二类居住用地": {
+            "fillColor": "#FFFF00"
+          },
+          "社区服务用地": {
+            "fillColor": "#FF6A38"
+          },
+          "幼托用地": {
+            "fillColor": "#FF6A38"
+          },
+          "商住混合用地": {
+            "fillColor": "#FF850A"
+          },
+          "行政办公用地": {
+            "fillColor": "#FF00FF"
+          },
+          "文化设施用地": {
+            "fillColor": "#FF00FF"
+          },
+          "小学用地": {
+            "fillColor": "#FF7FFF"
+          },
+          "初中用地": {
+            "fillColor": "#FF7FFF"
+          },
+          "体育场用地": {
+            "fillColor": "#00A57C"
+          },
+          "医院用地": {
+            "fillColor": "#A5527C"
+          },
+          "社会福利用地": {
+            "fillColor": "#FF7F9F"
+          },
+          "商业用地": {
+            "fillColor": "#FF0000"
+          },
+          "商务用地": {
+            "fillColor": "#7F0000"
+          },
+          "营业网点用地": {
+            "fillColor": "#FF7F7F"
+          },
+          "一类工业用地": {
+            "fillColor": "#A57C52"
+          },
+          "社会停车场用地": {
+            "fillColor": "#C0C0C0"
+          },
+          "通信用地": {
+            "fillColor": "#007CA5"
+          },
+          "排水用地": {
+            "fillColor": "#00BFFF"
+          },
+          "公园绿地": {
+            "fillColor": "#00FF00"
+          },
+          "防护绿地": {
+            "fillColor": "#007F00"
+          },
+          "河流水域": {
+            "fillColor": "#7FFFFF"
+          },
+          "配建停车场": {
+            "fillColor": "#ffffff"
+          },
+          "道路用地": {
+            "fillColor": "#ffffff"
+          }
+        }
       },
-      popup: "类型:{类型}",
+      "popup": "类型:{类型}"
     },
 
     {
@@ -357,118 +418,171 @@ export const mapOptions = {
     },
 
     {
-      pid: 3010,
-      name: "加油站",
-      type: "arcgis_feature",
-      url: "http://server.mars2d.cn/arcgis/rest/services/mars/hefei/MapServer/10",
-      popup: "<p>名称:{NAME}<br>地址:{address}</p>",
-      symbol: {
-        styleOptions: {
-          image: "img/marker/mark3.png",
-          width: 32,
-          height: 44,
-        },
+      "pid": 3010,
+      "name": "公共文化设施",
+      "type": "arcgis_feature",
+      "url": "https://server.mars3d.cn/mars3d-server/arcgis/hefei/xiangmu/FeatureServer/0",
+      "popup": "<p>名称:{项目名称}<br>地址:{具体位置}</p>",
+      "symbol": {
+        "styleOptions": {
+          "image": "img/marker/mark3.png",
+          "width": 32,
+          "height": 44
+        }
       },
-      show: false,
+      "token": "mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd",
+      "where": "项目类型 = '公共文化设施'"
     },
     {
-      pid: 3010,
-      name: "服务区",
-      type: "arcgis_feature",
-      url: "http://server.mars2d.cn/arcgis/rest/services/mars/hefei/MapServer/16",
-      popup: [
-        { field: "NAME", name: "名称" },
-        { field: "address", name: "地址" },
+      "pid": 3010,
+      "name": "公共教育设施",
+      "type": "arcgis_feature",
+      "url": "https://server.mars3d.cn/mars3d-server/arcgis/hefei/xiangmu/FeatureServer/0",
+      "popup": [
+        {
+          "field": "项目名称",
+          "name": "项目名称"
+        },
+        {
+          "field": "具体位置",
+          "name": "具体位置"
+        },
+        {
+          "field": "设施类型",
+          "name": "设施类型"
+        }
       ],
-      symbol: {
-        styleOptions: {
-          image: "img/marker/mark1.png",
-          width: 32,
-          height: 44,
+      "symbol": {
+        "styleOptions": {
+          "image": "img/marker/mark1.png",
+          "width": 32,
+          "height": 44
         },
-        styleField: "NAME",
-        styleFieldOptions: {
-          新桥服务区: {
-            image: "img/marker/mark2.png",
-            shadowUrl: "img/marker/emergency.gif",
-            shadowSize: [100, 100],
-            shadowAnchor: [50, 50],
+        "styleField": "项目名称",
+        "styleFieldOptions": {
+          "吴小郢小学": {
+            "image": "img/marker/mark2.png",
+            "shadowUrl": "img/marker/emergency.gif",
+            "shadowSize": [
+              100,
+              100
+            ],
+            "shadowAnchor": [
+              50,
+              50
+            ]
           },
-          丰乐服务区: { iconUrl: "img/marker/mark3.png" },
-          众兴服务区: { iconUrl: "img/marker/mark4.png" },
-        },
+          "六十一中 (南区)": {
+            "image": "img/marker/mark3.png"
+          },
+          "四十八中徽州大道校区": {
+            "image": "img/marker/mark4.png"
+          }
+        }
       },
-      show: false,
+      "token": "mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd",
+      "where": "项目类型 = '公共教育设施'"
     },
     {
-      pid: 3010,
-      name: "收费站",
-      type: "arcgis_feature",
-      url: "http://server.mars2d.cn/arcgis/rest/services/mars/hefei/MapServer/15",
-      popup: {
-        type: "iframe",
-        url: "http://www.marsgis.cn/?id={FID}&name={NAME}",
-        width: 600,
-        height: 400,
+      "pid": 3010,
+      "name": "医疗卫生设施",
+      "type": "arcgis_feature",
+      "url": "https://server.mars3d.cn/mars3d-server/arcgis/hefei/xiangmu/FeatureServer/0",
+      "popup": {
+        "type": "iframe",
+        "url": "https://www.marsgis.cn/?id={OBJECTID}&name={项目名称}",
+        "width": 600,
+        "height": 400
       },
-      symbol: {
-        styleOptions: {
-          iconFont: "fa fa-university",
-          color: "#FF0000",
-          width: 30,
+      "symbol": {
+        "styleOptions": {
+          "iconFont": "fa fa-plus-square",
+          "color": "#FF0000",
+          "width": 30
         },
-        styleField: "NAME",
-        styleFieldOptions: {
-          岗集收费站: { iconFont: "fa fa-cab", color: "#FC4E2A" },
-          高刘收费站: { color: "#E31A1C" },
-          蜀山收费站: { color: "#BD0026" },
-          金寨路收费站: { color: "#800026" },
-        },
+        "styleField": "项目名称",
+        "styleFieldOptions": {
+          "合肥市第二人民医院老年护理院": {
+            "iconFont": "fa fa-plus-square",
+            "color": "#FC4E2A"
+          },
+          "合肥市第一人民医院老年护理院": {
+            "color": "#E31A1C"
+          },
+          "市口腔医院望湖分院": {
+            "color": "#BD0026"
+          },
+          "市妇幼保健院滨湖分院": {
+            "color": "#800026"
+          }
+        }
       },
-      show: false,
+      "token": "mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd",
+      "where": "项目类型 = '医疗卫生设施'"
     },
 
     {
-      pid: 3010,
-      name: "铁路",
-      type: "arcgis_feature",
-      url: "http://server.mars2d.cn/arcgis/rest/services/mars/hefei/MapServer/33",
-      popup: "名称:{NAME}<br>地址:{address}",
-      symbol: {
-        styleOptions: {
-          width: 6,
-          color: "#000000",
-          dashArray: "10 20",
-        },
+      "pid": 3010,
+      "name": "轨道交通线",
+      "type": "arcgis_feature",
+      "url": "https://server.mars3d.cn/mars3d-server/arcgis/hefei/guidao/FeatureServer/0",
+      "popup": "名称:{名称}<br>起终点:{起终点}",
+      "symbol": {
+        "styleOptions": {
+          "width": 6,
+          "color": "#000000",
+          "dashArray": "10 20"
+        }
       },
-      show: false,
+      "token": "mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd"
     },
 
     {
-      pid: 3010,
-      name: "乡镇",
-      type: "arcgis_feature",
-      url: "http://server.mars2d.cn/arcgis/rest/services/mars/hefei/MapServer/39",
-      simplifyFactor: 0.35,
-      precision: 5,
-      popup: "all",
-      symbol: {
-        styleOptions: {
-          fillColor: "#FED976",
-          fillOpacity: 0.7,
-          outlineColor: "white",
-          outlineOpacity: 1,
-          outlineWidth: 2,
+      "pid": 3010,
+      "name": "社区面",
+      "type": "arcgis_feature",
+      "url": "https://server.mars3d.cn/mars3d-server/arcgis/hefei/shequ/FeatureServer/0",
+      "simplifyFactor": 0.35,
+      "precision": 5,
+      "popup": [
+        {
+          "field": "name",
+          "name": "社区"
         },
-        styleField: "NAME",
-        styleFieldOptions: {
-          董岗乡: { fillColor: "#FD8D3C" },
-          店埠镇: { fillColor: "#FC4E2A" },
-          长淮街道: { fillColor: "#E31A1C" },
-          南七街道: { fillColor: "#BD0026" },
+        {
+          "field": "area",
+          "name": "区县"
         },
+        {
+          "field": "SSJD",
+          "name": "街道"
+        }
+      ],
+      "symbol": {
+        "styleOptions": {
+          "fillColor": "#FED976",
+          "fillOpacity": 0.7,
+          "outlineColor": "white",
+          "outlineOpacity": 1,
+          "outlineWidth": 2
+        },
+        "styleField": "area",
+        "styleFieldOptions": {
+          "庐阳区": {
+            "fillColor": "#FD8D3C"
+          },
+          "瑶海区": {
+            "fillColor": "#FC4E2A"
+          },
+          "蜀山区": {
+            "fillColor": "#E31A1C"
+          },
+          "包河区": {
+            "fillColor": "#BD0026"
+          }
+        }
       },
-      show: false,
+      "token": "mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd"
     },
     {
       id: 3020,
@@ -477,84 +591,90 @@ export const mapOptions = {
       type: "group",
     },
     {
-      pid: 3020,
-      name: "建筑物",
-      type: "wfs",
-      url: "http://server.mars2d.cn/geoserver/mars/ows",
-      typeNS: "mars",
-      typeName: "hfjzw",
-      minZoom: 15,
-      geometryField: "the_geom",
-      symbol: {
-        styleOptions: {
-          fillColor: "#3388ff",
-          fillOpacity: 0.3,
-          outlineColor: "#0000FF",
-          outlineOpacity: 1,
-          outlineWidth: 1,
-        },
+      "pid": 3020,
+      "name": "建筑物",
+      "type": "geojson",
+      "url": "https://server.mars3d.cn/mars3d-server/wfs/hefei/jianzhuwu?key=mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd&service=WFS&request=GetFeature&version=2.0.0&typeNames=jianzhuwu&outputFormat=application%2Fjson&srsName=CRS%3A84&count=500&bbox=117.08%2C31.74%2C117.36%2C31.95%2CCRS%3A84",
+      "minZoom": 15,
+      "symbol": {
+        "styleOptions": {
+          "fillColor": "#3388ff",
+          "fillOpacity": 0.3,
+          "outlineColor": "#0000FF",
+          "outlineOpacity": 1,
+          "outlineWidth": 1
+        }
       },
-      popup: "all",
+      "popup": "all"
     },
     {
-      pid: 3020,
-      name: "合肥区县界线",
-      type: "wfs",
-      url: "http://server.mars2d.cn/geoserver/mars/ows",
-      typeNS: "mars",
-      typeName: "hfbj",
-      geometryField: "the_geom",
-      symbol: {
-        styleOptions: {
-          color: "#ff0000",
-          opacity: 1,
-          width: 3,
-          dashArray: "5, 10",
+      "pid": 3020,
+      "name": "合肥建筑物面",
+      "type": "geojson",
+      "url": "https://server.mars3d.cn/mars3d-server/wfs/hefei/jianzhuwu?key=mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd&service=WFS&request=GetFeature&version=2.0.0&typeNames=jianzhuwu&outputFormat=application%2Fjson&srsName=CRS%3A84&count=500&bbox=117.08%2C31.74%2C117.36%2C31.95%2CCRS%3A84",
+      "symbol": {
+        "styleOptions": {
+          "color": "#ff0000",
+          "opacity": 1,
+          "width": 3,
+          "dashArray": "5, 10"
         },
+        "type": "polygon"
       },
-      popup: "{NAME}",
-    },
-    {
-      pid: 3020,
-      name: "体育设施点",
-      type: "wfs",
-      url: "http://server.mars2d.cn/geoserver/mars/ows",
-      typeNS: "mars",
-      typeName: "hfty",
-      geometryField: "the_geom",
-      symbol: {
-        styleOptions: {
-          image: "img/marker/mark1.png",
-          width: 32,
-          height: 44,
+      "popup": [
+        {
+          "field": "gml_id",
+          "name": "要素标识"
         },
-      },
-      popup: [
-        { field: "项目名称", name: "项目名称" },
-        { field: "建设性质", name: "建设性质" },
-        { field: "设施级别", name: "设施级别" },
-        { field: "所属区县", name: "所属区县" },
-        { field: "建筑内容及", name: "建筑内容" },
-        { field: "新增用地（", name: "新增用地" },
-        { field: "开工", name: "开工" },
-        { field: "总投资（万", name: "总投资" },
-        { field: "资金来源", name: "资金来源" },
-        { field: "初步选址", name: "初步选址" },
-        { field: "设施类型", name: "设施类型" },
-        { field: "设施等级", name: "设施等级" },
-        { field: "所在区县", name: "所在区县" },
-        { field: "具体位置", name: "具体位置" },
-        { field: "建设内容（", name: "建设内容" },
-        { field: "用地面积（", name: "用地面积", unit: "亩" },
-        { field: "设施规模（", name: "设施规模" },
-        { field: "举办者类型", name: "举办者类型" },
-        { field: "开工时间", name: "开工时间" },
-        { field: "总投资额（", name: "总投资额", unit: "亿元" },
-        { field: "项目推进主", name: "项目推进主体" },
-        { field: "项目进度", name: "项目进度" },
-        { field: "项目来源", name: "项目来源" },
-        { field: "备注", name: "备注" },
+        {
+          "field": "height",
+          "name": "高度"
+        }
       ],
+      "minZoom": 15
+    },
+    {
+      "pid": 3020,
+      "name": "项目设施点",
+      "type": "geojson",
+      "url": "https://server.mars3d.cn/mars3d-server/wfs/hefei/xiangmu?key=mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd&service=WFS&request=GetFeature&version=2.0.0&typeNames=xiangmu&outputFormat=application%2Fjson&srsName=CRS%3A84&count=500&bbox=117.08%2C31.74%2C117.36%2C31.95%2CCRS%3A84",
+      "symbol": {
+        "styleOptions": {
+          "image": "img/marker/mark1.png",
+          "width": 32,
+          "height": 44
+        }
+      },
+      "popup": [
+        {
+          "field": "项目名称",
+          "name": "项目名称"
+        },
+        {
+          "field": "项目类型",
+          "name": "项目类型"
+        },
+        {
+          "field": "设施类型",
+          "name": "设施类型"
+        },
+        {
+          "field": "设施级别",
+          "name": "设施级别"
+        },
+        {
+          "field": "所在区县",
+          "name": "所在区县"
+        },
+        {
+          "field": "具体位置",
+          "name": "具体位置"
+        },
+        {
+          "field": "建设内容",
+          "name": "建设内容"
+        }
+      ]
     },
 
     { id: 99, name: "数据图层", type: "group" },

@@ -4,8 +4,8 @@
   "description": "基于uni-app技术栈的 Mars2D 最简项目模板",
   "main": "main.js",
   "dependencies": {
-    "mars2d": "~3.5.0",
-    "mars2d-esri": "~3.4.0"
+    "mars2d": "~3.5.4",
+    "mars2d-esri": "~3.5.4"
   },
   "devDependencies": {
     "@originjs/vite-plugin-commonjs": "^1.0.3"

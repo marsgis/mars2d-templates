@@ -1,6 +1,7 @@
 import { Directive, ElementRef, OnInit } from '@angular/core';
 import * as L from 'leaflet';
 import * as mars2d from 'mars2d';
+import 'mars2d-esri';
 
 
 @Directive({

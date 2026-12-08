@@ -14,7 +14,8 @@
     "eslint": "eslint ./src --fix"
   },
   "dependencies": {
-    "mars2d": "~3.5.2",
+    "mars2d": "~3.5.4",
+    "mars2d-esri": "~3.5.4",
     "vue": "^3.5.46"
   },
   "devDependencies": {

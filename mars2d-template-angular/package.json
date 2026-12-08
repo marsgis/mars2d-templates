@@ -17,7 +17,8 @@
     "@angular/platform-browser": "^22.3.0",
     "@angular/platform-browser-dynamic": "^22.3.0",
     "@angular/router": "^22.3.0",
-    "mars2d": "~3.5.2",
+    "mars2d": "~3.5.4",
+    "mars2d-esri": "~3.5.4",
     "rxjs": "~7.8.2",
     "tslib": "^2.9.1",
     "zone.js": "~0.16.3"
