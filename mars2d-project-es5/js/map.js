@@ -43,6 +43,11 @@ $(document).ready(function () {
 function initMap(options) {
   //合并属性参数，可覆盖config.json中的对应配置
   let mapOptions = mars2d.Util.merge(options, {})
+  mapOptions.templateValues = {
+    server_origin: "https://server.mars3d.cn",
+    server_token: "",
+    ...mapOptions.templateValues
+  }
 
   //存在url传入指定的底图,对应在widgets\manageBasemaps\widget.js中传入
   if (request.baselayer) {

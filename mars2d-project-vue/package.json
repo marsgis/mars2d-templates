@@ -16,8 +16,8 @@
     "test:unit": "vitest run tests/unit",
     "type-check": "vue-tsc --noEmit --skipLibCheck",
     "prepare": "husky",
-    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,vue}\" \"tests/**/*.{js,ts}\" \"scripts/**/*.mjs\" \"*.{js,mjs,ts,mts}\"",
-    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,vue}\" \"tests/**/*.{js,ts}\" \"scripts/**/*.mjs\" \"*.{js,mjs,ts,mts}\""
+    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,vue}\" \"tests/**/*.{js,ts}\" \"*.{js,mjs,ts,mts}\"",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,vue}\" \"tests/**/*.{js,ts}\" \"*.{js,mjs,ts,mts}\""
   },
   "type": "module",
   "dependencies": {

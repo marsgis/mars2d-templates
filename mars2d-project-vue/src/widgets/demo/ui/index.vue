@@ -135,11 +135,14 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, reactive, ref } from "vue"
 import useLifecycle from "@mars/common/uses/use-lifecycle"
+import useServerUrl from "@mars/common/uses/use-server-url"
 import { TableProps } from "ant-design-vue"
 import axios from "axios"
 import type { Dayjs } from "dayjs"
 import * as mapWork from "./map"
 import { $alert, $notify, $message, $showLoading, $hideLoading } from "@mars/components/mars-ui/index"
+
+const serverUrl = useServerUrl()
 
 // 启用map.ts生命周期
 useLifecycle(mapWork)
@@ -209,12 +212,12 @@ const modelOptions = [
   {
     value: "jingche",
     label: "警车",
-    style: { scale: 8, url: "https://server.mars3d.cn/mars3d-server/model/vehicle/policecar.glb?key=mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd" },
+    style: { scale: 8, url: serverUrl("{server_origin}/mars3d-server/model/vehicle/policecar.glb?key={server_token}") },
   },
   {
     value: "qiche",
     label: "小汽车",
-    style: { scale: 1, url: "https://server.mars3d.cn/mars3d-server/model/vehicle/car.glb?key=mk_zYKA6rEBEgSYmZLbo3GAce3BFvHujckd" },
+    style: { scale: 1, url: serverUrl("{server_origin}/mars3d-server/model/vehicle/car.glb?key={server_token}") },
   },
 ]
 
@@ -327,7 +330,7 @@ interface typhoon {
 const typhoonList = ref<typhoon[]>([]) //  列表数据
 onMounted(() => {
   //  访问后端接口，取台风列表数据
-  const url = "https://server.mars3d.cn/mars3d-server/file/vector/apidata/typhoon/list_2020.json"
+  const url = serverUrl("{server_origin}/mars3d-server/file/vector/apidata/typhoon/list_2020.json")
   axios.get(url).then(function (res: any) {
     const data = res.data
     typhoonList.value = data.typhoonList.map((item: any) => ({

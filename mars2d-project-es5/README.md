@@ -62,6 +62,7 @@ widget模块化设计方式是我们在2016年设计的一种基于传统JS的�
  我们通过vscode打开该项目，项目中最重要的是2个点是，`json配置文件` 和 `widget模块化`开发，一般开发项目只用修改配置文件和开发新的widget即可。
 
 - `config/config.json`是地图初始化构造参数配置文件
+- `config/config.json` 的 `templateValues` 配置 Mars3D Server 地址。使用受保护的影像、瓦片或专题图层前，请填写部署用的 `server_token`。
 - `config/widget.json`为项目widget的模块配置信息文件
 - `widgets目录`为模块功能目录，也可以按业务分在多个目录中
 

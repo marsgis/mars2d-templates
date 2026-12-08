@@ -125,6 +125,8 @@ npm run test:unit
 
 ## 运行效果
 
+使用 Mars3D Server 的受保护影像、瓦片、模型或专题图层时，请在 `public/config/config.json` 的 `templateValues` 中填写部署用的 `server_token`。服务地址由 `server_origin` 配置。
+
 访问[基础项目 Vue 版](http://mars2d.cn/project/vue/index.html) 在线体验效果和功能
  
  ![image](http://marsgis.cn/img/project/mars2d-vue-project-jcxm/1.jpg)
