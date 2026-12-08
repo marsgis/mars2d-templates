@@ -279,7 +279,7 @@ widget激活后页面执行流程:
  当还没有菜单时，需要测试widget功能，可以2种方式：
 
  一是在url中传入widget参数方式激活对应widget来测试.比如：
- > [http://localhost:8080/?widget=widgets/plot/widget.js](http://localhost:8080/?widget=widgets/plot/widget.js)
+ > [http://localhost:8080/?widget=widgets/bookmark/widget.js](http://localhost:8080/?widget=widgets/bookmark/widget.js)
  
  二是在widget.json中可以加配置` "debugger": true,`  打开 widget测试栏 功能，方便测试及触发激活widget，发布的正式版本记得改回 false 或删除。
 ```json
